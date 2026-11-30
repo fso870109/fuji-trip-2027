@@ -205,5 +205,167 @@
     "license": "CC BY-SA 4.0",
     "page": "https://commons.wikimedia.org/wiki/File:230909_Narukawa_Art_Museum_Hakone_Japan01s3.jpg",
     "source": "Wikimedia Commons"
+  },
+  {
+    "key": "p-megufuji",
+    "file": "p-megufuji.jpg",
+    "caption": "MeguFuji",
+    "artist": "MeguFuji公式",
+    "license": "公式網站照片",
+    "page": "https://www.megufuji.com/",
+    "source": "MeguFuji公式"
+  },
+  {
+    "key": "p-plaza",
+    "file": "p-plaza.jpg",
+    "caption": "ふじさんプラザ",
+    "artist": "ふじさんプラザ公式",
+    "license": "公式網站照片",
+    "page": "https://fujisanplaza.jp/",
+    "source": "ふじさんプラザ公式"
+  },
+  {
+    "key": "p-shokupan",
+    "file": "p-shokupan.jpg",
+    "caption": "FUJISAN SHOKUPAN",
+    "artist": "食パン専門店 FUJISAN SHOKUPAN公式",
+    "license": "公式網站照片",
+    "page": "https://fujisan-shokupan.com/",
+    "source": "FUJISAN SHOKUPAN公式"
+  },
+  {
+    "key": "p-himawari",
+    "file": "p-himawari.jpg",
+    "caption": "焼肉ひまわり亭",
+    "artist": "焼肉ひまわり亭公式",
+    "license": "公式網站照片",
+    "page": "https://www.himawari-tei.jp/",
+    "source": "焼肉ひまわり亭公式"
+  },
+  {
+    "key": "p-fudo",
+    "file": "p-fudo.jpg",
+    "caption": "ほうとう不動 東恋路店",
+    "artist": "Gourmet and Travel Life",
+    "license": "介紹文章照片",
+    "page": "https://gourmet-travel-life.com/houtou-fudou-higashikoiji-kawaguchiko/",
+    "source": "Gourmet and Travel Life"
+  },
+  {
+    "key": "p-kosaku",
+    "file": "p-kosaku.jpg",
+    "caption": "小作 河口湖店",
+    "artist": "Gourmet and Travel Life",
+    "license": "介紹文章照片",
+    "page": "https://gourmet-travel-life.com/kosaku-kawaguchiko-houtou/",
+    "source": "Gourmet and Travel Life"
+  },
+  {
+    "key": "p-ogino",
+    "file": "p-ogino.jpg",
+    "caption": "オギノ河口湖店",
+    "artist": "オギノ公式",
+    "license": "公式網站照片",
+    "page": "https://www.ogino.co.jp/shop",
+    "source": "オギノ公式"
+  },
+  {
+    "key": "p-forest",
+    "file": "p-forest.jpg",
+    "caption": "フォレストモール富士河口湖",
+    "artist": "フォレストモール公式",
+    "license": "公式網站照片",
+    "page": "https://www.forest-mall.co.jp/facility/fujikawaguchiko/",
+    "source": "フォレストモール公式"
+  },
+  {
+    "key": "p-higashikawa",
+    "file": "p-higashikawa.jpg",
+    "caption": "日川時計店・本町二丁目",
+    "artist": "迷惘的人生",
+    "license": "CC BY-SA 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:%E5%B1%B1%E6%A2%A8%E8%A1%97%E9%A0%AD-%E6%97%A5%E5%B7%9D%E6%99%82%E8%A8%88%E5%BA%97_-_Flickr_-_%E8%BF%B7%E6%83%9C%E7%9A%84%E4%BA%BA%E7%94%9F.jpg",
+    "source": "Wikimedia Commons"
+  },
+  {
+    "key": "p-yosakura",
+    "file": "p-yosakura.jpg",
+    "caption": "鰻世桜",
+    "artist": "TableCheck",
+    "license": "店鋪介紹照片",
+    "page": "https://www.tablecheck.com/ja/shops/unagi-yosakura/reserve",
+    "source": "TableCheck"
+  },
+  {
+    "key": "p-ishikoro",
+    "file": "p-ishikoro.jpg",
+    "caption": "石ころ館",
+    "artist": "石ころ館公式",
+    "license": "公式網站照片",
+    "page": "https://www.ishikoro.com/",
+    "source": "石ころ館公式"
+  },
+  {
+    "key": "p-jukai",
+    "file": "p-jukai.jpg",
+    "caption": "寿海 JUKAI",
+    "artist": "寿海 JUKAI公式",
+    "license": "公式網站照片",
+    "page": "https://jukai-fujiyoshida.com/",
+    "source": "寿海 JUKAI公式"
+  },
+  {
+    "key": "p-lakebake",
+    "file": "p-lakebake.jpg",
+    "caption": "LAKE BAKE",
+    "artist": "4141blog",
+    "license": "介紹文章照片",
+    "page": "https://4141blog.net/lake-bake-kawaguchiko/",
+    "source": "4141blog"
+  },
+  {
+    "key": "p-maruten",
+    "file": "p-maruten.jpg",
+    "caption": "丸天",
+    "artist": "山梨県公式観光",
+    "license": "官方觀光網站照片",
+    "page": "https://www.yamanashi-kankou.jp/taste/gourmet/porta/100185.html",
+    "source": "山梨県公式観光"
+  },
+  {
+    "key": "p-papermoon",
+    "file": "p-papermoon.jpg",
+    "caption": "PAPER MOON",
+    "artist": "Basel / PAPER MOON公式",
+    "license": "公式網站照片",
+    "page": "https://basel.co.jp/shops/%e3%83%9a%e3%83%bc%e3%83%91%e3%83%bc%e3%83%a0%e3%83%bc%e3%83%b3/",
+    "source": "Basel / PAPER MOON公式"
+  },
+  {
+    "key": "p-fukamatsu",
+    "file": "p-fukamatsu.jpg",
+    "caption": "炉ばた焼 富久松",
+    "artist": "ホットペッパー",
+    "license": "店家介紹照片",
+    "page": "https://www.hotpepper.jp/strJ001101556/",
+    "source": "ホットペッパー"
+  },
+  {
+    "key": "p-lawson",
+    "file": "p-lawson.jpg",
+    "caption": "ローソン河口湖駅前店",
+    "artist": "Gabriel Hutchinson",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Lawson_Fuji.jpg",
+    "source": "Wikimedia Commons"
+  },
+  {
+    "key": "p-kuzuryu",
+    "file": "p-kuzuryu.jpg",
+    "caption": "箱根九頭龍の森",
+    "artist": "ザ・プリンス 箱根芦ノ湖公式",
+    "license": "公式網站照片",
+    "page": "https://www.princehotels.co.jp/the_prince_hakone/facility/kuzuryu_no_mori/",
+    "source": "ザ・プリンス 箱根芦ノ湖公式"
   }
 ]
