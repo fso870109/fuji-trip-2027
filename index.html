@@ -20,7 +20,7 @@
   --blue-soft: #E8F3FF;
   --blue-tag: #D6EAFF;
   --ink: #111111;
-  --sub: #4A4A4A;
+  --sub: #5C5C5C;
   --muted: #8A8A8A;
   --line: #EEEEEE;
   --card: #FFFFFF;
@@ -36,41 +36,58 @@
   --ok-bg: #E6F7EE;
   --extra: #5C5C5C;
   --extra-bg: #F3F3F3;
-  --radius: 18px;
+  --radius: 16px;
   --shadow: 0 2px 10px rgba(16, 24, 40, .06), 0 1px 2px rgba(16, 24, 40, .04);
   --tap: 44px;
-  --dock-h: 72px;
+  --dock-h: 64px;
+  --app-max: 480px;
+  --pad-left: max(12px, env(safe-area-inset-left));
+  --pad-right: max(12px, env(safe-area-inset-right));
+  --fs-hero-title: clamp(24px, 5.2vw + 6px, 28px);
+  --fs-hero-sub: clamp(13px, 2.2vw + 6px, 14px);
+  --fs-tab: clamp(12px, 2vw + 6px, 14px);
+  --fs-kicker: clamp(14px, 2.2vw + 7px, 15px);
+  --fs-meta: clamp(12px, 1.6vw + 6px, 13px);
+  --fs-date: clamp(16px, 2.4vw + 9px, 18px);
+  --fs-tag: clamp(11px, 1.6vw + 6px, 12px);
+  --fs-time: clamp(13px, 2vw + 7px, 14px);
+  --fs-title: clamp(14px, 2.2vw + 7px, 15px);
+  --fs-sub: clamp(12px, 1.8vw + 6px, 13px);
+  --fs-dock: clamp(11px, 1.8vw + 5px, 12px);
+  --fs-body: clamp(13px, 2vw + 7px, 14px);
+  --fs-h2: clamp(16px, 2.6vw + 8px, 17px);
 }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
-html, body { margin: 0; padding: 0; }
+html, body { margin: 0; padding: 0; overflow-x: hidden; }
 body {
   font-family: "PingFang TC", "Noto Sans TC", "Hiragino Sans CNS", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
   background: var(--page);
   color: var(--ink);
-  font-size: 16px;
-  line-height: 1.5;
+  font-size: var(--fs-body);
+  line-height: 1.45;
 }
 button, input, select, textarea { font: inherit; }
 a { color: var(--blue); }
 .app {
-  max-width: 480px;
+  max-width: var(--app-max);
   margin: 0 auto;
   min-height: 100dvh;
   background: var(--bg);
   position: relative;
   box-shadow: 0 0 40px rgba(16, 24, 40, .12);
+  overflow-x: hidden;
 }
 .hero {
   position: relative;
-  height: 300px;
-  background: #123 url("images/hero.jpg") center 42% / cover no-repeat;
+  height: clamp(300px, 82vw, 340px);
+  background: #6a93c4 url("images/hero.jpg") center 38% / cover no-repeat;
   color: #fff;
 }
 .hero-shade {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(0,0,0,.38) 0%, rgba(0,0,0,.08) 38%, rgba(0,0,0,.22) 62%, rgba(0,0,0,.72) 100%);
+  background: linear-gradient(180deg, rgba(0,0,0,.22) 0%, rgba(0,0,0,.02) 32%, rgba(0,0,0,.06) 58%, rgba(0,0,0,.40) 100%);
   pointer-events: none;
 }
 .hero-top {
@@ -79,12 +96,12 @@ a { color: var(--blue); }
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: calc(10px + env(safe-area-inset-top)) 16px 0;
+  padding: calc(10px + env(safe-area-inset-top)) var(--pad-right) 0 var(--pad-left);
 }
-.hero-top .right { display: flex; gap: 10px; }
+.hero-top .right { display: flex; gap: 8px; }
 .icon-btn {
-  width: 38px;
-  height: 38px;
+  width: 36px;
+  height: 36px;
   border: 0;
   border-radius: 50%;
   background: rgba(255,255,255,.28);
@@ -97,17 +114,17 @@ a { color: var(--blue); }
   cursor: pointer;
   padding: 0;
 }
-.icon-btn svg { width: 20px; height: 20px; display: block; }
+.icon-btn svg { width: 18px; height: 18px; display: block; }
 .hero-copy {
   position: absolute;
-  left: 20px;
-  right: 20px;
-  bottom: 56px;
+  left: max(16px, env(safe-area-inset-left));
+  right: max(16px, env(safe-area-inset-right));
+  bottom: 52px;
   z-index: 2;
 }
 .hero-copy h1 {
-  margin: 0 0 6px;
-  font-size: 28px;
+  margin: 0 0 4px;
+  font-size: var(--fs-hero-title);
   font-weight: 800;
   letter-spacing: .01em;
   line-height: 1.2;
@@ -115,7 +132,7 @@ a { color: var(--blue); }
 }
 .hero-copy p {
   margin: 0;
-  font-size: 16px;
+  font-size: var(--fs-hero-sub);
   font-weight: 500;
   color: rgba(255,255,255,.94);
   text-shadow: 0 1px 6px rgba(0,0,0,.35);
@@ -123,38 +140,40 @@ a { color: var(--blue); }
 .sheet {
   position: relative;
   z-index: 3;
-  margin-top: -28px;
+  margin-top: -24px;
   background: #fff;
-  border-radius: 24px 24px 0 0;
-  padding-bottom: calc(var(--dock-h) + 18px + env(safe-area-inset-bottom));
+  border-radius: 22px 22px 0 0;
+  padding-bottom: calc(var(--dock-h) + 16px + env(safe-area-inset-bottom));
   min-height: 70vh;
 }
 .seg {
   display: flex;
-  gap: 4px;
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-  padding: 16px 20px 8px 14px;
-  scrollbar-width: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2px;
+  overflow: hidden;
+  padding: 12px var(--pad-right) 6px var(--pad-left);
 }
-.seg::-webkit-scrollbar { display: none; }
 .seg button {
-  flex: 0 0 auto;
+  flex: 0 1 auto;
+  min-width: 0;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  height: 38px;
-  padding: 0 10px;
+  justify-content: center;
+  gap: 3px;
+  height: 34px;
+  padding: 0 8px;
   border: 0;
   border-radius: 999px;
   background: transparent;
   color: #6B6B6B;
-  font-size: 14px;
+  font-size: var(--fs-tab);
   font-weight: 600;
   cursor: pointer;
   white-space: nowrap;
 }
-.seg button svg { width: 18px; height: 18px; flex: 0 0 auto; }
+.seg button svg { width: 15px; height: 15px; flex: 0 0 auto; }
+.seg button .tab-label { flex: 0 0 auto; }
 .seg button[aria-selected="true"] {
   background: var(--blue);
   color: #fff;
@@ -162,16 +181,16 @@ a { color: var(--blue); }
 .panel { display: none; }
 .panel.active { display: block; }
 .summary {
-  margin: 8px 16px 18px;
+  margin: 6px var(--pad-right) 14px var(--pad-left);
   background: #fff;
   border-radius: var(--radius);
   box-shadow: var(--shadow);
   border: 1px solid #F0F0F0;
   display: flex;
   align-items: center;
-  padding: 14px 6px 14px 12px;
+  padding: 12px 4px 12px 10px;
   gap: 0;
-  width: calc(100% - 32px);
+  width: auto;
   text-align: left;
   cursor: pointer;
   color: inherit;
@@ -180,12 +199,12 @@ a { color: var(--blue); }
   flex: 1;
   min-width: 0;
   display: flex;
-  gap: 10px;
+  gap: 8px;
   align-items: flex-start;
 }
 .summary .ico {
-  width: 36px;
-  height: 36px;
+  width: 30px;
+  height: 30px;
   border-radius: 50%;
   background: var(--blue-soft);
   color: var(--blue);
@@ -195,58 +214,62 @@ a { color: var(--blue); }
   flex: 0 0 auto;
   margin-top: 1px;
 }
-.summary .ico svg { width: 18px; height: 18px; }
+.summary .ico svg { width: 16px; height: 16px; }
 .summary .kicker {
-  font-size: 16px;
-  font-weight: 800;
+  font-size: var(--fs-kicker);
+  font-weight: 700;
   letter-spacing: .01em;
   line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
-.summary .col:last-of-type { flex: 1.15; }
 .summary .meta {
   color: var(--sub);
-  font-size: 15px;
-  line-height: 1.4;
+  font-size: var(--fs-meta);
+  line-height: 1.35;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .summary .meta .num {
   font-variant-numeric: tabular-nums;
   font-weight: 700;
   color: var(--ink);
   white-space: nowrap;
-  font-size: 16px;
 }
 .summary .divider {
   width: 1px;
   align-self: stretch;
   background: #EDEDED;
-  margin: 2px 10px;
+  margin: 2px 8px;
   flex: 0 0 1px;
 }
-.summary .chev { color: #B0B0B0; flex: 0 0 auto; display: flex; }
-.summary .chev svg { width: 20px; height: 20px; }
+.summary .chev { color: #B0B0B0; flex: 0 0 auto; display: flex; margin-right: 2px; }
+.summary .chev svg { width: 16px; height: 16px; }
 
-.days { padding: 0 16px 8px; position: relative; }
+.days { padding: 0 var(--pad-right) 8px var(--pad-left); position: relative; }
 .day {
   position: relative;
-  padding: 0 0 22px 0;
+  padding: 0 0 18px 0;
 }
 .day:last-child { padding-bottom: 4px; }
 .day-head {
   display: flex;
   align-items: center;
-  gap: 10px;
-  margin-bottom: 10px;
+  gap: 8px;
+  margin-bottom: 8px;
   position: relative;
   z-index: 1;
 }
 .dbadge {
-  width: 36px;
-  height: 36px;
+  width: 32px;
+  height: 32px;
   border-radius: 50%;
   background: var(--blue);
   color: #fff;
   font-weight: 800;
-  font-size: 13px;
+  font-size: 12px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -255,48 +278,44 @@ a { color: var(--blue); }
   box-shadow: 0 0 0 4px #fff;
 }
 .day-head .date {
-  font-size: 18px;
+  font-size: var(--fs-date);
   font-weight: 800;
   letter-spacing: .01em;
 }
 .tag {
   display: inline-flex;
   align-items: center;
-  height: 26px;
-  padding: 0 10px;
+  height: 22px;
+  padding: 0 8px;
   border-radius: 999px;
   background: var(--blue-tag);
   color: var(--blue);
-  font-size: 13px;
+  font-size: var(--fs-tag);
   font-weight: 700;
+  white-space: nowrap;
 }
 .day.is-today .tag { background: var(--blue); color: #fff; }
 .day::after {
   content: "";
   position: absolute;
-  left: 17px;
-  top: 36px;
+  left: 15px;
+  top: 32px;
   bottom: 0;
   width: 2px;
   background: var(--blue);
   z-index: 0;
 }
-.day:last-child::after { bottom: 28px; }
+.day:last-child::after { bottom: 24px; }
 .day-body {
-  margin-left: 46px;
+  margin-left: 42px;
   position: relative;
 }
-.day-body::after { content: ""; display: block; clear: both; }
 .events { min-width: 0; }
 .photo-card {
-  float: right;
-  width: 124px;
-  height: 160px;
   position: relative;
-  border-radius: 16px;
+  border-radius: 14px;
   overflow: hidden;
   box-shadow: var(--shadow);
-  margin: 2px 0 12px 10px;
 }
 .photo-card img {
   width: 100%;
@@ -307,30 +326,64 @@ a { color: var(--blue); }
 .photo-card span {
   position: absolute;
   left: 50%;
-  bottom: 8px;
+  bottom: 6px;
   transform: translateX(-50%);
   background: rgba(255,255,255,.94);
   color: var(--ink);
   border-radius: 999px;
-  padding: 3px 9px;
-  font-size: 12px;
+  padding: 2px 8px;
+  font-size: 11px;
   font-weight: 700;
   white-space: nowrap;
   box-shadow: 0 1px 4px rgba(0,0,0,.12);
+  max-width: calc(100% - 8px);
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
+
+/* Default / ≥360px: photo beside rows */
+@media (min-width: 360px) {
+  .day-body {
+    display: grid;
+    grid-template-columns: 1fr minmax(96px, 33%);
+    gap: 6px 10px;
+    align-items: start;
+  }
+  .events { grid-column: 1; grid-row: 1; }
+  .photo-card {
+    grid-column: 2;
+    grid-row: 1;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    height: auto;
+    min-height: 132px;
+    max-height: 168px;
+    margin: 2px 0 0;
+  }
+}
+/* <360px: photo stacked above rows */
+@media (max-width: 359.98px) {
+  .day-body { display: flex; flex-direction: column; }
+  .photo-card {
+    order: -1;
+    width: 100%;
+    height: 132px;
+    margin: 0 0 8px;
+  }
+}
+
 .stop {
   position: relative;
-  padding: 8px 0;
-  min-height: var(--tap);
-  display: flow-root;
+  padding: 6px 0;
+  min-height: 40px;
 }
 .stop::before {
   content: "";
   position: absolute;
-  left: -32.5px;
-  top: 16px;
-  width: 9px;
-  height: 9px;
+  left: -31px;
+  top: 12px;
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
   background: var(--blue);
   box-shadow: 0 0 0 3px #fff;
@@ -341,7 +394,7 @@ a { color: var(--blue); }
   width: 100%;
   border: 0;
   background: transparent;
-  padding: 0 32px 0 0;
+  padding: 0 28px 0 0;
   text-align: left;
   cursor: pointer;
   color: inherit;
@@ -350,12 +403,13 @@ a { color: var(--blue); }
 .stop-head {
   display: flex;
   align-items: flex-start;
-  gap: 8px;
+  gap: 6px;
+  min-width: 0;
 }
 .stop-ico {
-  width: 28px;
-  height: 28px;
-  border-radius: 8px;
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
   background: var(--blue-soft);
   color: var(--blue);
   display: flex;
@@ -364,42 +418,46 @@ a { color: var(--blue); }
   flex: 0 0 auto;
   margin-top: 1px;
 }
-.stop-ico svg { width: 16px; height: 16px; }
+.stop-ico svg { width: 14px; height: 14px; }
 .stop .when {
-  font-size: 16px;
-  font-weight: 800;
+  font-size: var(--fs-time);
+  font-weight: 700;
   font-variant-numeric: tabular-nums;
   color: var(--ink);
   letter-spacing: -.01em;
   line-height: 1.25;
-  flex: 0 0 auto;
-  min-width: 4.6em;
-  padding-top: 4px;
+  padding-top: 0;
   white-space: nowrap;
 }
 .stop .title {
-  font-size: 16px;
-  font-weight: 800;
-  line-height: 1.35;
-  margin: 1px 0 0;
+  font-size: var(--fs-title);
+  font-weight: 600;
+  line-height: 1.3;
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .stop .sub {
-  margin: 2px 0 0;
+  margin: 1px 0 0;
   color: var(--sub);
-  font-size: 16px;
-  line-height: 1.4;
+  font-size: var(--fs-sub);
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .stop-tools {
   position: absolute;
-  top: -4px;
-  right: -6px;
+  top: -6px;
+  right: -8px;
   display: flex;
   align-items: center;
   gap: 0;
 }
 .star-btn, .tiny-btn {
-  width: 36px;
-  height: 36px;
+  width: 32px;
+  height: 32px;
   border: 0;
   background: transparent;
   color: #B8B8B8;
@@ -411,25 +469,25 @@ a { color: var(--blue); }
   padding: 0;
 }
 .star-btn.on { color: #F5A623; }
-.star-btn svg, .tiny-btn svg { width: 20px; height: 20px; }
+.star-btn svg, .tiny-btn svg { width: 18px; height: 18px; }
 .details {
   display: none;
-  margin: 8px 0 4px 0;
-  padding: 10px 12px;
+  margin: 6px 0 2px 0;
+  padding: 8px 10px;
   background: #F7F9FC;
   border-radius: 12px;
 }
 .stop.open .details { display: block; }
-.details p { margin: 0 0 8px; color: var(--sub); font-size: 16px; }
+.details p { margin: 0 0 6px; color: var(--sub); font-size: var(--fs-sub); }
 .details p:last-child { margin-bottom: 0; }
-.chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 4px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 2px; }
 .chip {
   display: inline-flex;
   align-items: center;
-  height: 26px;
-  padding: 0 9px;
+  height: 22px;
+  padding: 0 8px;
   border-radius: 999px;
-  font-size: 13px;
+  font-size: 11px;
   font-weight: 700;
   background: var(--extra-bg);
   color: var(--extra);
@@ -439,17 +497,17 @@ a { color: var(--blue); }
 .chip.warn { background: var(--warn-bg); color: var(--warn); }
 .chip.extra { background: var(--extra-bg); color: var(--extra); }
 .chip.close { background: var(--warn-bg); color: var(--warn); }
-.actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
 .actions a, .actions button.act {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 44px;
-  padding: 8px 14px;
-  border-radius: 12px;
+  min-height: 40px;
+  padding: 6px 12px;
+  border-radius: 10px;
   text-decoration: none;
   font-weight: 700;
-  font-size: 16px;
+  font-size: 14px;
   border: 0;
   cursor: pointer;
   background: var(--blue);
@@ -476,27 +534,27 @@ a { color: var(--blue); }
   border-radius: 10px;
   padding: 8px 10px;
   color: #6B4E00;
-  font-size: 16px;
+  font-size: var(--fs-sub);
 }
 .stop.custom .title::after {
   content: "自訂";
   margin-left: 6px;
-  font-size: 12px;
+  font-size: 10px;
   font-weight: 700;
   color: var(--blue);
   background: var(--blue-soft);
-  padding: 1px 6px;
+  padding: 1px 5px;
   border-radius: 999px;
   vertical-align: middle;
 }
 .edit-bar {
   display: none;
-  margin: 0 16px 12px;
+  margin: 0 var(--pad-right) 10px var(--pad-left);
   background: var(--blue-soft);
   color: var(--blue);
   border-radius: 12px;
-  padding: 10px 12px;
-  font-size: 16px;
+  padding: 8px 10px;
+  font-size: var(--fs-sub);
   font-weight: 600;
   align-items: center;
   justify-content: space-between;
@@ -508,160 +566,163 @@ a { color: var(--blue); }
   background: var(--blue);
   color: #fff;
   border-radius: 999px;
-  height: 36px;
-  padding: 0 14px;
+  height: 32px;
+  padding: 0 12px;
   font-weight: 700;
   cursor: pointer;
 }
 
-/* Info / map / favs */
-.block { padding: 8px 16px 16px; }
+.block { padding: 8px var(--pad-right) 16px var(--pad-left); }
 .block h2 {
-  margin: 18px 0 10px;
-  font-size: 18px;
+  margin: 16px 0 8px;
+  font-size: var(--fs-h2);
   font-weight: 800;
 }
 .block h2:first-child { margin-top: 4px; }
-.block .lede { margin: 0 0 12px; color: var(--sub); font-size: 16px; }
+.block .lede { margin: 0 0 10px; color: var(--sub); font-size: var(--fs-body); }
 .callout {
   background: #FFF6D9;
   color: #6B4E00;
-  border-radius: 16px;
-  padding: 14px 16px;
-  font-size: 16px;
+  border-radius: 14px;
+  padding: 12px 14px;
+  font-size: var(--fs-body);
 }
 .callout strong { display: block; margin-bottom: 4px; color: #5A3E00; }
 .info-card, .map-card, .fav-card {
   background: #fff;
   border: 1px solid #F0F0F0;
   box-shadow: var(--shadow);
-  border-radius: 16px;
-  padding: 14px 16px;
-  margin: 0 0 10px;
+  border-radius: 14px;
+  padding: 12px 14px;
+  margin: 0 0 8px;
 }
 .info-card h3, .map-card h3, .fav-card h3 {
   margin: 0 0 4px;
-  font-size: 17px;
-  font-weight: 800;
+  font-size: var(--fs-title);
+  font-weight: 700;
 }
-.info-card p, .map-card p, .fav-card p { margin: 0; color: var(--sub); }
+.info-card p, .map-card p, .fav-card p { margin: 0; color: var(--sub); font-size: var(--fs-sub); }
 .kv {
   background: #fff;
   border: 1px solid #F0F0F0;
   box-shadow: var(--shadow);
-  border-radius: 16px;
+  border-radius: 14px;
   overflow: hidden;
-  margin: 0 0 10px;
+  margin: 0 0 8px;
 }
 .kv .row {
   display: grid;
-  grid-template-columns: 6.2rem 1fr;
+  grid-template-columns: 5.4rem 1fr;
   gap: 8px;
-  padding: 13px 16px;
+  padding: 10px 14px;
   border-top: 1px solid var(--line);
   align-items: start;
+  font-size: var(--fs-body);
 }
 .kv .row:first-child { border-top: 0; }
 .kv .k { color: var(--sub); font-weight: 700; }
-.map-day { margin-bottom: 18px; }
-.map-day h3 { margin: 0 0 8px; font-size: 17px; }
+.map-day { margin-bottom: 16px; }
+.map-day h3 { margin: 0 0 8px; font-size: var(--fs-title); }
 .map-item {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
   gap: 8px;
-  padding: 12px 0;
+  padding: 10px 0;
   border-top: 1px solid var(--line);
 }
 .map-item:first-of-type { border-top: 0; }
-.map-item .t { font-variant-numeric: tabular-nums; font-weight: 800; margin-right: 8px; }
+.map-item .t { font-variant-numeric: tabular-nums; font-weight: 700; margin-right: 8px; }
 .check {
   background: #fff;
   border: 1px solid #F0F0F0;
   box-shadow: var(--shadow);
-  border-radius: 16px;
+  border-radius: 14px;
   overflow: hidden;
 }
 .check label {
   display: flex;
-  gap: 12px;
+  gap: 10px;
   align-items: flex-start;
-  padding: 14px 16px;
+  padding: 12px 14px;
   border-top: 1px solid var(--line);
   cursor: pointer;
-  min-height: 52px;
+  min-height: 48px;
+  font-size: var(--fs-body);
 }
 .check label:first-child { border-top: 0; }
 .check label.is-done span { color: var(--muted); text-decoration: line-through; }
-.check input { width: 22px; height: 22px; margin-top: 2px; flex: 0 0 auto; accent-color: var(--blue); }
+.check input { width: 20px; height: 20px; margin-top: 2px; flex: 0 0 auto; accent-color: var(--blue); }
 .empty {
   text-align: center;
   color: var(--sub);
-  padding: 36px 16px;
-  font-size: 16px;
+  padding: 28px 16px;
+  font-size: var(--fs-body);
 }
 .credits a { word-break: break-all; }
-.credits li { margin: 8px 0; }
+.credits li { margin: 8px 0; font-size: var(--fs-sub); }
 
 .dock {
   position: fixed;
   left: 50%;
   transform: translateX(-50%);
   width: 100%;
-  max-width: 480px;
+  max-width: var(--app-max);
   bottom: 0;
   z-index: 30;
   background: #fff;
   border-top: 1px solid #EFEFEF;
   display: flex;
   align-items: center;
-  gap: 2px;
-  padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
+  gap: 0;
+  padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+  padding-left: max(8px, env(safe-area-inset-left));
+  padding-right: max(8px, env(safe-area-inset-right));
   box-shadow: 0 -4px 16px rgba(16, 24, 40, .06);
 }
 .dock-item {
   flex: 0 0 auto;
-  width: 68px;
+  width: 60px;
   border: 0;
   background: transparent;
   color: #4A4A4A;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 2px;
+  gap: 1px;
   cursor: pointer;
   padding: 2px 0;
 }
-.dock-item svg { width: 22px; height: 22px; color: var(--blue); }
-.dock-item span { font-size: 12px; font-weight: 700; line-height: 1.2; }
+.dock-item svg { width: 20px; height: 20px; color: var(--blue); }
+.dock-item span { font-size: var(--fs-dock); font-weight: 700; line-height: 1.2; }
 .share-cta {
   flex: 1;
-  min-height: 48px;
-  margin-left: 6px;
+  min-height: 44px;
+  margin-left: 4px;
   border: 0;
-  border-radius: 24px;
+  border-radius: 22px;
   background: var(--blue);
   color: #fff;
-  font-size: 16px;
+  font-size: var(--fs-kicker);
   font-weight: 800;
   cursor: pointer;
 }
 .toast {
   position: fixed;
   left: 50%;
-  bottom: calc(var(--dock-h) + 24px + env(safe-area-inset-bottom));
+  bottom: calc(var(--dock-h) + 20px + env(safe-area-inset-bottom));
   transform: translateX(-50%) translateY(12px);
   background: #222;
   color: #fff;
-  padding: 10px 16px;
+  padding: 8px 14px;
   border-radius: 999px;
-  font-size: 16px;
+  font-size: var(--fs-body);
   font-weight: 600;
   opacity: 0;
   pointer-events: none;
   transition: opacity .2s, transform .2s;
   z-index: 50;
-  max-width: 90%;
+  max-width: min(90%, var(--app-max));
   text-align: center;
 }
 .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
@@ -678,16 +739,16 @@ a { color: var(--blue); }
 .overlay.on { display: flex; }
 .sheet-modal {
   width: 100%;
-  max-width: 480px;
+  max-width: var(--app-max);
   background: #fff;
   border-radius: 20px 20px 0 0;
   padding: 16px 16px calc(16px + env(safe-area-inset-bottom));
   max-height: 86vh;
   overflow: auto;
 }
-.sheet-modal h2 { margin: 4px 0 14px; font-size: 20px; }
+.sheet-modal h2 { margin: 4px 0 14px; font-size: 18px; }
 .field { margin: 0 0 12px; }
-.field label { display: block; font-weight: 700; margin-bottom: 6px; }
+.field label { display: block; font-weight: 700; margin-bottom: 6px; font-size: var(--fs-body); }
 .field input, .field select, .field textarea {
   width: 100%;
   min-height: 46px;
@@ -701,7 +762,7 @@ a { color: var(--blue); }
 .modal-actions { display: flex; gap: 8px; margin-top: 8px; }
 .modal-actions button {
   flex: 1;
-  min-height: 48px;
+  min-height: 46px;
   border: 0;
   border-radius: 14px;
   font-weight: 800;
@@ -714,23 +775,43 @@ a { color: var(--blue); }
 .menu-list button {
   width: 100%;
   text-align: left;
-  min-height: 52px;
+  min-height: 48px;
   border: 0;
   background: transparent;
   border-top: 1px solid var(--line);
-  font-size: 17px;
+  font-size: 16px;
   font-weight: 600;
   cursor: pointer;
   padding: 12px 4px;
 }
 .menu-list button:first-child { border-top: 0; }
 
-@media (max-width: 360px) {
-  .photo-card { width: 108px; height: 140px; }
-  .hero-copy h1 { font-size: 24px; }
+@media (max-width: 359.98px) {
+  .summary .chev { display: none; }
+  .summary .ico { width: 24px; height: 24px; }
+  .summary { padding: 10px 8px; }
+  .summary .divider { margin: 2px 6px; }
+}
+@media (max-width: 339.98px) {
+  .seg button:not([aria-selected="true"]) .tab-label { display: none; }
+  .seg button { flex: 0 0 auto; padding: 0 10px; }
+  .seg button[aria-selected="true"] { flex: 1 1 auto; }
+  .dock-item { width: 52px; }
 }
 
-  </style>
+@media (min-width: 768px) {
+  :root { --app-max: 520px; }
+  body { background: #E4E9F0; }
+  .app {
+    margin: 24px auto 0;
+    min-height: calc(100dvh - 24px);
+    border-radius: 24px 24px 0 0;
+    box-shadow: 0 12px 48px rgba(16, 24, 40, .14);
+  }
+  .hero { height: 340px; border-radius: 24px 24px 0 0; overflow: hidden; }
+}
+
+</style>
 </head>
 <body>
   <div class="app">
@@ -751,10 +832,10 @@ a { color: var(--blue); }
 
     <div class="sheet">
       <nav class="seg" role="tablist" aria-label="內容分類">
-        <button type="button" role="tab" id="tab-overview" data-tab="overview" aria-controls="panel-overview" aria-selected="true">行程總覽</button>
-        <button type="button" role="tab" id="tab-map" data-tab="map" aria-controls="panel-map" aria-selected="false">地圖</button>
-        <button type="button" role="tab" id="tab-info" data-tab="info" aria-controls="panel-info" aria-selected="false">實用資訊</button>
-        <button type="button" role="tab" id="tab-favs" data-tab="favs" aria-controls="panel-favs" aria-selected="false">我的收藏</button>
+        <button type="button" role="tab" id="tab-overview" data-tab="overview" aria-label="行程總覽" aria-controls="panel-overview" aria-selected="true"><span class="tab-label">行程總覽</span></button>
+        <button type="button" role="tab" id="tab-map" data-tab="map" aria-label="地圖" aria-controls="panel-map" aria-selected="false"><span class="tab-label">地圖</span></button>
+        <button type="button" role="tab" id="tab-info" data-tab="info" aria-label="實用資訊" aria-controls="panel-info" aria-selected="false"><span class="tab-label">實用資訊</span></button>
+        <button type="button" role="tab" id="tab-favs" data-tab="favs" aria-label="我的收藏" aria-controls="panel-favs" aria-selected="false"><span class="tab-label">我的收藏</span></button>
       </nav>
 
       <section class="panel active" id="panel-overview" role="tabpanel" aria-labelledby="tab-overview">
@@ -819,8 +900,8 @@ a { color: var(--blue); }
         "id": "d206-1",
         "day": "d206",
         "time": "06:35",
-        "title": "虎航 IT200 從桃園起飛",
-        "sub": "台灣虎航，2 人",
+        "title": "虎航 IT200 起飛",
+        "sub": "桃園→成田，2 人",
         "note": "",
         "icon": "plane",
         "flags": [],
@@ -847,8 +928,8 @@ a { color: var(--blue); }
         "id": "d206-3",
         "day": "d206",
         "time": "12:00",
-        "title": "T2 一樓入境大廳 Orix 櫃檯報到，搭接駁車取車",
-        "sub": "T2 一樓入境大廳，再搭接駁車",
+        "title": "Orix 取車",
+        "sub": "T2 入境大廳→接駁車",
         "note": "帶護照、台灣駕照、日文譯本和確認信。",
         "icon": "car",
         "flags": [],
@@ -865,7 +946,7 @@ a { color: var(--blue); }
         "day": "d206",
         "time": "12:15",
         "title": "開車前往河口湖",
-        "sub": "週六下午約 2.5–3 小時，休息站用餐",
+        "sub": "約 2.5–3 小時",
         "note": "中央道休息站吃簡單午餐。",
         "icon": "car",
         "flags": [],
@@ -875,8 +956,8 @@ a { color: var(--blue); }
         "id": "d206-5",
         "day": "d206",
         "time": "15:15",
-        "title": "抵達 MeguFuji 辦理入住",
-        "sub": "15:00 入住；塞車可縮小站前伴手禮",
+        "title": "入住 MeguFuji",
+        "sub": "15:00 入住",
         "note": "若塞車可能晚一點，可把站前伴手禮縮小或取消。",
         "icon": "bed",
         "flags": [],
@@ -892,8 +973,8 @@ a { color: var(--blue); }
         "id": "d206-6",
         "day": "d206",
         "time": "16:30",
-        "title": "產屋ヶ崎或河口湖大橋看湖景與夕陽",
-        "sub": "冬天日落約 17:20",
+        "title": "湖景與夕陽",
+        "sub": "日落約 17:20",
         "note": "冬天日落約 17:20。",
         "icon": "camera",
         "flags": [],
@@ -914,8 +995,8 @@ a { color: var(--blue); }
         "id": "d206-7",
         "day": "d206",
         "time": "17:20",
-        "title": "ふじさんプラザ與 FUJISAN SHOKUPAN",
-        "sub": "約 18:00 關門，最好 17:30 前到",
+        "title": "プラザ與吐司店",
+        "sub": "18:00 關門，17:30 前到",
         "note": "兩家都約 18:00 關門，只能排在這段。吐司店週四公休，賣完就收。最好 17:30 前到プラザ。",
         "icon": "bag",
         "flags": [
@@ -938,8 +1019,8 @@ a { color: var(--blue); }
         "id": "d206-8",
         "day": "d206",
         "time": "18:15",
-        "title": "晚餐：焼肉ひまわり亭",
-        "sub": "17:00–23:00，只收現金，建議先訂",
+        "title": "晚餐：ひまわり亭",
+        "sub": "17:00–23:00，只收現金",
         "note": "17:00–23:00，週二公休。建議先訂。備案：ほうとう不動 河口湖站前店（11:00–19:00，沒有停車場，16:00 後先打電話）。",
         "icon": "fork",
         "flags": [
@@ -968,7 +1049,7 @@ a { color: var(--blue); }
         "id": "d206-9",
         "day": "d206",
         "time": "19:45",
-        "title": "Ogino 河口湖店採買早餐與零食",
+        "title": "Ogino 採買",
         "sub": "食品館 9:00–21:00",
         "note": "食品館 9:00–21:00。若要藥妝或更晚採買，可改去 Forest Mall。",
         "icon": "cart",
@@ -1004,8 +1085,8 @@ a { color: var(--blue); }
         "id": "d207-1",
         "day": "d207",
         "time": "05:50",
-        "title": "加碼：新倉山淺間公園看日出",
-        "sub": "日出約 06:35；階梯冬天可能結冰",
+        "title": "加碼：新倉山看日出",
+        "sub": "日出約 06:35，階梯可能結冰",
         "note": "日出約 06:35。山下有停車場，階梯冬天可能結冰。想睡晚一點就從 08:00 開始。",
         "icon": "sun",
         "flags": [
@@ -1045,7 +1126,7 @@ a { color: var(--blue); }
         "id": "d207-3",
         "day": "d207",
         "time": "09:00",
-        "title": "車停富士山站，走路去金鳥居",
+        "title": "走路去金鳥居",
         "sub": "車停富士山站付費停車場",
         "note": "",
         "icon": "camera",
@@ -1067,7 +1148,7 @@ a { color: var(--blue); }
         "id": "d207-4",
         "day": "d207",
         "time": "10:00",
-        "title": "富士急電車：富士山站 → 下吉田站",
+        "title": "富士急：富士山站→下吉田",
         "sub": "約 2 站、約 5 分鐘，再散步西裏",
         "note": "約 2 站、約 5 分鐘，再散步西裏與富士吉田市區。",
         "icon": "train",
@@ -1126,8 +1207,8 @@ a { color: var(--blue); }
         "id": "d207-7",
         "day": "d207",
         "time": "14:45",
-        "title": "加碼：河口湖富士山全景纜車",
-        "sub": "冬季上行末班 16:20，風大時停駛",
+        "title": "加碼：全景纜車",
+        "sub": "上行末班 16:20，風大時停駛",
         "note": "冬季上行末班 16:20、下行末班 16:40，風大時停駛。",
         "icon": "train",
         "flags": [
@@ -1225,8 +1306,8 @@ a { color: var(--blue); }
         "id": "d208-1",
         "day": "d208",
         "time": "08:15",
-        "title": "ローソン河口湖駅前店拍富士山",
-        "sub": "早上比較拍得到；走斑馬線，不要站車道",
+        "title": "Lawson 拍富士山",
+        "sub": "駅前店；走斑馬線，不要站車道",
         "note": "走斑馬線，不要站車道。",
         "icon": "camera",
         "flags": [],
@@ -1242,7 +1323,7 @@ a { color: var(--blue); }
         "id": "d208-2",
         "day": "d208",
         "time": "09:00",
-        "title": "大石公園、河口湖自然生活館",
+        "title": "大石公園、自然生活館",
         "sub": "冬天賣店 9:00–17:15，有免費停車場",
         "note": "冬天賣店 9:00–17:15，有免費停車場。",
         "icon": "camera",
@@ -1420,7 +1501,7 @@ a { color: var(--blue); }
         "id": "d208-11",
         "day": "d208",
         "time": "20:30",
-        "title": "Forest Mall 或 Ogino 補貨",
+        "title": "Forest Mall 或 Ogino",
         "sub": "Ogino 開到 21:00",
         "note": "Ogino 開到 21:00。",
         "icon": "cart",
@@ -1454,8 +1535,8 @@ a { color: var(--blue); }
         "id": "d209-1",
         "day": "d209",
         "time": "早上",
-        "title": "若昨天沒拍到 Lawson，退房前先去拍",
-        "sub": "2/8 若陰天，退房前再去拍",
+        "title": "退房前補拍 Lawson",
+        "sub": "2/8 若陰天沒拍到再去",
         "note": "",
         "icon": "camera",
         "flags": [],
@@ -1471,7 +1552,7 @@ a { color: var(--blue); }
         "id": "d209-2",
         "day": "d209",
         "time": "10:00",
-        "title": "MeguFuji 退房，開車環河口湖一圈",
+        "title": "退房，環河口湖一圈",
         "sub": "約 40 分鐘，順時針，大橋與北岸可停",
         "note": "約 40 分鐘，順時針，大橋與北岸可停拍照。",
         "icon": "car",
@@ -1488,8 +1569,8 @@ a { color: var(--blue); }
         "id": "d209-3",
         "day": "d209",
         "time": "11:15",
-        "title": "午餐：ほうとう不動 東恋路店",
-        "sub": "雲朵建築，只收現金；客滿改去小作",
+        "title": "午餐：ほうとう不動",
+        "sub": "東恋路店，只收現金；客滿改小作",
         "note": "11:00–19:00 或 20:00，約 100 個車位，雲朵建築，不能訂位。客滿可改去小作河口湖店（11:00–20:00，L.O. 19:30，可刷卡）。",
         "icon": "fork",
         "flags": [
@@ -1536,7 +1617,7 @@ a { color: var(--blue); }
         "id": "d209-5",
         "day": "d209",
         "time": "15:00",
-        "title": "HOTEL CLAD 入住、泡溫泉",
+        "title": "入住 HOTEL CLAD",
         "sub": "Outlet 旁，可先泡溫泉",
         "note": "",
         "icon": "bed",
@@ -1627,8 +1708,8 @@ a { color: var(--blue); }
         "id": "d210-1",
         "day": "d210",
         "time": "08:00",
-        "title": "從御殿場出發前往箱根湯本",
-        "sub": "乙女峠結冰就改走小田原，或留在御殿場",
+        "title": "出發前往箱根湯本",
+        "sub": "乙女峠結冰就改走小田原",
         "note": "出發前看 JARTIC、NEXCO 中日本與箱根町交通規制。",
         "icon": "car",
         "flags": [],
@@ -1654,7 +1735,7 @@ a { color: var(--blue); }
         "id": "d210-2",
         "day": "d210",
         "time": "09:00",
-        "title": "車停湯本，搭登山電車前往大涌谷",
+        "title": "湯本轉乘前往大涌谷",
         "sub": "登山電車→強羅→早雲山→繩索纜車",
         "note": "登山電車到強羅，轉纜車到早雲山，再搭繩索纜車到大涌谷。湯本車站附近有付費停車場，費率與空位出發前再查。",
         "icon": "train",
@@ -1678,7 +1759,7 @@ a { color: var(--blue); }
         "id": "d210-3",
         "day": "d210",
         "time": "11:00",
-        "title": "大涌谷園地、黑玉子當午餐",
+        "title": "大涌谷、黑玉子午餐",
         "sub": "先看箱根ナビ的火山氣體與運行資訊",
         "note": "當天先看箱根ナビ的火山氣體與運行資訊；風大或氣體濃度高可能停駛。",
         "icon": "fork",
@@ -1695,8 +1776,8 @@ a { color: var(--blue); }
         "id": "d210-4",
         "day": "d210",
         "time": "13:00",
-        "title": "加碼：代行巴士到桃源台，再轉海賊船、神社、成川美術館",
-        "sub": "桃源台段改開代行巴士；別趕夜路山道",
+        "title": "加碼：海賊船、神社、美術館",
+        "sub": "代行巴士到桃源台；別趕夜路",
         "note": "時間還夠可去九頭龍の森（官網目前寫 9:00–17:00、無休，季節可能調整，只收現金）。時間不夠就從大涌谷原路回湯本取車，不要趕夜路山道。",
         "icon": "train",
         "flags": [
@@ -1798,7 +1879,7 @@ a { color: var(--blue); }
         "id": "d211-2",
         "day": "d211",
         "time": "途中",
-        "title": "在成田附近加滿油",
+        "title": "成田附近加滿油",
         "sub": "留加油收據",
         "note": "留收據。",
         "icon": "car",
@@ -1809,7 +1890,7 @@ a { color: var(--blue); }
         "id": "d211-3",
         "day": "d211",
         "time": "10:00–10:30",
-        "title": "還到成田國際空港店",
+        "title": "還到成田空港店",
         "sub": "預約還車時間是 11:00",
         "note": "預約還車時間是 11:00。",
         "icon": "car",
@@ -1880,7 +1961,7 @@ a { color: var(--blue); }
   ];
 
   const CREDITS = [
-    { caption: "封面・河口湖望富士山", artist: "Luke Ma", license: "CC BY 2.0", url: "https://commons.wikimedia.org/wiki/File:Lake_Kawaguchi_%26_Mount_Fuji,_Japan_-_Sony_A7R_(11832123266).jpg" },
+    { caption: "封面・河口湖望富士山", artist: "LMP 2001", license: "CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:Mount_Fuji_view_from_Lake_Kawaguchi_2024-12-01.jpg" },
     { caption: "D1 河口湖", artist: "Suicasmo", license: "CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:Mount_Fuji_from_Lake_Kawaguchi_20170206.jpg" },
     { caption: "D2 新倉山淺間公園", artist: "Dang Son", license: "CC0", url: "https://commons.wikimedia.org/wiki/File:12-Chureito-pagoda-and-Mount-Fuji-Japan_(29677439878).jpg" },
     { caption: "D3 忍野八海", artist: "lumoplank", license: "CC0", url: "https://commons.wikimedia.org/wiki/File:Oshino_Hakkai_-_Oshino6878.jpg" },
