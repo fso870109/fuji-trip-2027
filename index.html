@@ -616,6 +616,55 @@ a { color: var(--blue); }
   padding: 12px 14px;
   margin: 0 0 8px;
 }
+.map-card {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+.map-photo {
+  flex: 0 0 88px;
+  width: 88px;
+  height: 88px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #F3F3F3;
+  min-width: 0;
+}
+.map-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.map-body { flex: 1 1 0; min-width: 0; }
+.map-thumbs, .stop-photos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+  min-width: 0;
+}
+.map-thumbs img {
+  width: 56px;
+  height: 56px;
+  object-fit: cover;
+  border-radius: 8px;
+  display: block;
+}
+.stop-photos {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 6px;
+  margin: 8px 0;
+}
+.stop-photos.multi { grid-template-columns: 1fr 1fr; }
+.stop-photos img {
+  width: 100%;
+  height: 140px;
+  object-fit: cover;
+  border-radius: 10px;
+  display: block;
+}
 .info-card h3, .map-card h3, .fav-card h3 {
   margin: 0 0 4px;
   font-size: var(--fs-title);
@@ -939,10 +988,12 @@ a { color: var(--blue); }
         "actions": [
           {
             "cls": "map",
-            "href": "https://www.google.com/maps/search/?api=1&query=%E6%88%90%E7%94%B0%E7%A9%BA%E6%B8%AF+%E7%AC%AC2%E6%97%85%E5%AE%A2%E3%82%BF%E3%83%BC%E3%83%9F%E3%83%8A%E3%83%AB",
-            "label": "航廈地圖"
+            "href": "https://www.google.com/maps/search/?api=1&query=%E6%88%90%E7%94%B0%E5%9B%BD%E9%9A%9B%E7%A9%BA%E6%B8%AF+%E7%AC%AC2%E6%97%85%E5%AE%A2%E3%82%BF%E3%83%BC%E3%83%9F%E3%83%8A%E3%83%AB",
+            "label": "航廈地圖",
+            "photo": "images/d6-narita.jpg"
           }
-        ]
+        ],
+        "photo": "images/d6-narita.jpg"
       },
       {
         "id": "d206-3",
@@ -956,7 +1007,7 @@ a { color: var(--blue); }
         "actions": [
           {
             "cls": "map",
-            "href": "https://www.google.com/maps/search/?api=1&query=%E3%82%AA%E3%83%AA%E3%83%83%E3%82%AF%E3%82%B9%E3%83%AC%E3%83%B3%E3%82%BF%E3%82%AB%E3%83%BC+%E6%88%90%E7%94%B0%E5%9B%BD%E9%9A%9B%E7%A9%BA%E6%B8%AF%E5%BA%97",
+            "href": "https://www.google.com/maps/search/?api=1&query=%E3%82%AA%E3%83%AA%E3%83%83%E3%82%AF%E3%82%B9%E3%83%AC%E3%83%B3%E3%82%BF%E3%82%AB%E3%83%BC+%E6%88%90%E7%94%B0%E5%9B%BD%E9%9A%9B%E7%A9%BA%E6%B8%AF%E5%BA%97+%E5%8D%83%E8%91%89%E7%9C%8C%E6%88%90%E7%94%B0%E5%B8%82%E9%A7%92%E4%BA%95%E9%87%8E1373-7",
             "label": "租車店地圖"
           }
         ]
@@ -984,7 +1035,7 @@ a { color: var(--blue); }
         "actions": [
           {
             "cls": "map",
-            "href": "https://www.google.com/maps/search/?api=1&query=MeguFuji",
+            "href": "https://www.google.com/maps/search/?api=1&query=MeguFuji+%E5%AF%8C%E5%A3%AB%E5%90%89%E7%94%B0%E5%B8%82",
             "label": "飯店地圖"
           }
         ]
@@ -1001,15 +1052,18 @@ a { color: var(--blue); }
         "actions": [
           {
             "cls": "map",
-            "href": "https://www.google.com/maps/search/?api=1&query=%E7%94%A3%E5%B1%8B%E3%83%B6%E5%B4%8E+%E6%B2%B3%E5%8F%A3%E6%B9%96",
-            "label": "產屋ヶ崎"
+            "href": "https://www.google.com/maps/search/?api=1&query=%E7%94%A3%E5%B1%8B%E3%83%B6%E5%B4%8E+%E5%AF%8C%E5%A3%AB%E6%B2%B3%E5%8F%A3%E6%B9%96%E7%94%BA",
+            "label": "產屋ヶ崎",
+            "photo": "images/p-ubuyagasaki.jpg"
           },
           {
             "cls": "map",
-            "href": "https://www.google.com/maps/search/?api=1&query=%E6%B2%B3%E5%8F%A3%E6%B9%96%E5%A4%A7%E6%A9%8B",
-            "label": "河口湖大橋"
+            "href": "https://www.google.com/maps/search/?api=1&query=%E6%B2%B3%E5%8F%A3%E6%B9%96%E5%A4%A7%E6%A9%8B+%E5%AF%8C%E5%A3%AB%E6%B2%B3%E5%8F%A3%E6%B9%96%E7%94%BA",
+            "label": "河口湖大橋",
+            "photo": "images/p-ohashi.jpg"
           }
-        ]
+        ],
+        "photo": "images/p-ubuyagasaki.jpg"
       },
       {
         "id": "d206-7",
@@ -1025,12 +1079,12 @@ a { color: var(--blue); }
         "actions": [
           {
             "cls": "map",
-            "href": "https://www.google.com/maps/search/?api=1&query=%E3%81%B5%E3%81%98%E3%81%95%E3%82%93%E3%83%97%E3%83%A9%E3%82%B6+%E6%B2%B3%E5%8F%A3%E6%B9%96",
+            "href": "https://www.google.com/maps/search/?api=1&query=%E3%81%B5%E3%81%98%E3%81%95%E3%82%93%E3%83%97%E3%83%A9%E3%82%B6+%E5%AF%8C%E5%A3%AB%E6%B2%B3%E5%8F%A3%E6%B9%96%E7%94%BA%E8%88%B9%E6%B4%A53631-2",
             "label": "ふじさんプラザ"
           },
           {
             "cls": "map",
-            "href": "https://www.google.com/maps/search/?api=1&query=FUJISAN+SHOKUPAN+%E6%B2%B3%E5%8F%A3%E6%B9%96",
+            "href": "https://www.google.com/maps/search/?api=1&query=%E9%A3%9F%E3%83%91%E3%83%B3%E5%B0%82%E9%96%80%E5%BA%97+FUJISAN+SHOKUPAN+%E5%AF%8C%E5%A3%AB%E6%B2%B3%E5%8F%A3%E6%B9%96%E7%94%BA%E8%88%B9%E6%B4%A53462-11",
             "label": "吐司店"
           }
         ]
@@ -1050,7 +1104,7 @@ a { color: var(--blue); }
         "actions": [
           {
             "cls": "map",
-            "href": "https://www.google.com/maps/search/?api=1&query=%E7%84%BC%E8%82%89%E3%81%B2%E3%81%BE%E3%82%8F%E3%82%8A%E4%BA%AD+%E6%B2%B3%E5%8F%A3%E6%B9%96",
+            "href": "https://www.google.com/maps/search/?api=1&query=%E7%84%BC%E8%82%89%E3%81%B2%E3%81%BE%E3%82%8F%E3%82%8A%E4%BA%AD+%E5%AF%8C%E5%A3%AB%E6%B2%B3%E5%8F%A3%E6%B9%96%E7%94%BA%E8%88%B9%E6%B4%A57364-2",
             "label": "燒肉店地圖"
           },
           {
@@ -1060,7 +1114,7 @@ a { color: var(--blue); }
           },
           {
             "cls": "map",
-            "href": "https://www.google.com/maps/search/?api=1&query=%E3%81%BB%E3%81%86%E3%81%A8%E3%81%86%E4%B8%8D%E5%8B%95+%E6%B2%B3%E5%8F%A3%E6%B9%96%E9%A7%85%E5%89%8D%E5%BA%97",
+            "href": "https://www.google.com/maps/search/?api=1&query=%E3%81%BB%E3%81%86%E3%81%A8%E3%81%86%E4%B8%8D%E5%8B%95+%E6%B2%B3%E5%8F%A3%E6%B9%96%E9%A7%85%E5%89%8D%E5%BA%97+%E5%AF%8C%E5%A3%AB%E6%B2%B3%E5%8F%A3%E6%B9%96%E7%94%BA%E8%88%B9%E6%B4%A53631-2",
             "label": "站前店備案"
           }
         ]
@@ -1079,12 +1133,12 @@ a { color: var(--blue); }
         "actions": [
           {
             "cls": "map",
-            "href": "https://www.google.com/maps/search/?api=1&query=Ogino+%E6%B2%B3%E5%8F%A3%E6%B9%96%E5%BA%97",
+            "href": "https://www.google.com/maps/search/?api=1&query=%E3%82%AA%E3%82%AE%E3%83%8E%E6%B2%B3%E5%8F%A3%E6%B9%96%E5%BA%97+%E5%AF%8C%E5%A3%AB%E6%B2%B3%E5%8F%A3%E6%B9%96%E7%94%BA%E8%88%B9%E6%B4%A5545-3",
             "label": "Ogino 地圖"
           },
           {
             "cls": "map",
-            "href": "https://www.google.com/maps/search/?api=1&query=%E3%83%95%E3%82%A9%E3%83%AC%E3%82%B9%E3%83%88%E3%83%A2%E3%83%BC%E3%83%AB%E5%AF%8C%E5%A3%AB%E6%B2%B3%E5%8F%A3%E6%B9%96",
+            "href": "https://www.google.com/maps/search/?api=1&query=%E3%83%95%E3%82%A9%E3%83%AC%E3%82%B9%E3%83%88%E3%83%A2%E3%83%BC%E3%83%AB%E5%AF%8C%E5%A3%AB%E6%B2%B3%E5%8F%A3%E6%B9%96+%E5%AF%8C%E5%A3%AB%E6%B2%B3%E5%8F%A3%E6%B9%96%E7%94%BA%E5%B0%8F%E7%AB%8B8017-1",
             "label": "Forest Mall"
           }
         ]
@@ -1115,10 +1169,12 @@ a { color: var(--blue); }
         "actions": [
           {
             "cls": "map",
-            "href": "https://www.google.com/maps/search/?api=1&query=%E6%96%B0%E5%80%89%E5%B1%B1%E6%B5%85%E9%96%93%E5%85%AC%E5%9C%92",
-            "label": "新倉山地圖"
+            "href": "https://www.google.com/maps/search/?api=1&query=%E6%96%B0%E5%80%89%E5%B1%B1%E6%B5%85%E9%96%93%E5%85%AC%E5%9C%92+%E5%AF%8C%E5%A3%AB%E5%90%89%E7%94%B0%E5%B8%82",
+            "label": "新倉山地圖",
+            "photo": "images/d2-chureito.jpg"
           }
-        ]
+        ],
+        "photo": "images/d2-chureito.jpg"
       },
       {
         "id": "d207-2",
@@ -1132,12 +1188,12 @@ a { color: var(--blue); }
         "actions": [
           {
             "cls": "map",
-            "href": "https://www.google.com/maps/search/?api=1&query=%E6%97%A5%E5%B7%9D%E6%99%82%E8%A8%88%E5%BA%97",
+            "href": "https://www.google.com/maps/search/?api=1&query=%E6%97%A5%E5%B7%9D%E6%99%82%E8%A8%88%E5%BA%97+%E5%AF%8C%E5%A3%AB%E5%90%89%E7%94%B0%E5%B8%82%E4%B8%8B%E5%90%89%E7%94%B02%E4%B8%81%E7%9B%AE1-31",
             "label": "時計店地圖"
           },
           {
             "cls": "map",
-            "href": "https://www.google.com/maps/search/?api=1&query=%E6%9C%AC%E7%94%BA%E4%BA%8C%E4%B8%81%E7%9B%AE+%E5%AF%8C%E5%A3%AB%E5%90%89%E7%94%B0",
+            "href": "https://www.google.com/maps/search/?api=1&query=%E6%9C%AC%E7%94%BA%E9%80%9A%E3%82%8A+%E5%AF%8C%E5%A3%AB%E5%90%89%E7%94%B0%E5%B8%82",
             "label": "本町二丁目"
           }
         ]
@@ -1154,15 +1210,18 @@ a { color: var(--blue); }
         "actions": [
           {
             "cls": "map",
-            "href": "https://www.google.com/maps/search/?api=1&query=%E5%AF%8C%E5%A3%AB%E5%B1%B1%E9%A7%85",
-            "label": "富士山站"
+            "href": "https://www.google.com/maps/search/?api=1&query=%E5%AF%8C%E5%A3%AB%E6%80%A5%E8%A1%8C+%E5%AF%8C%E5%A3%AB%E5%B1%B1%E9%A7%85+%E5%AF%8C%E5%A3%AB%E5%90%89%E7%94%B0%E5%B8%82",
+            "label": "富士山站",
+            "photo": "images/p-fujisan-st.jpg"
           },
           {
             "cls": "map",
-            "href": "https://www.google.com/maps/search/?api=1&query=%E9%87%91%E9%B3%A5%E5%B1%85+%E5%AF%8C%E5%A3%AB%E5%90%89%E7%94%B0",
-            "label": "金鳥居"
+            "href": "https://www.google.com/maps/search/?api=1&query=%E9%87%91%E9%B3%A5%E5%B1%85+%E5%AF%8C%E5%A3%AB%E5%90%89%E7%94%B0%E5%B8%82%E4%B8%8A%E5%90%89%E7%94%B0",
+            "label": "金鳥居",
+            "photo": "images/p-kanatori.jpg"
           }
-        ]
+        ],
+        "photo": "images/p-fujisan-st.jpg"
       },
       {
         "id": "d207-4",
@@ -1176,10 +1235,12 @@ a { color: var(--blue); }
         "actions": [
           {
             "cls": "map",
-            "href": "https://www.google.com/maps/search/?api=1&query=%E4%B8%8B%E5%90%89%E7%94%B0%E9%A7%85",
-            "label": "下吉田站"
+            "href": "https://www.google.com/maps/search/?api=1&query=%E5%AF%8C%E5%A3%AB%E6%80%A5%E8%A1%8C+%E4%B8%8B%E5%90%89%E7%94%B0%E9%A7%85+%E5%AF%8C%E5%A3%AB%E5%90%89%E7%94%B0%E5%B8%82",
+            "label": "下吉田站",
+            "photo": "images/p-shimoyoshida-st.jpg"
           }
-        ]
+        ],
+        "photo": "images/p-shimoyoshida-st.jpg"
       },
       {
         "id": "d207-5",
@@ -1196,7 +1257,7 @@ a { color: var(--blue); }
         "actions": [
           {
             "cls": "map",
-            "href": "https://www.google.com/maps/search/?api=1&query=%E6%97%A5%E6%9C%AC%E9%B0%BB%E4%B8%96%E6%A1%9C+%E5%AF%8C%E5%A3%AB%E5%B1%B1%E5%BA%97",
+            "href": "https://www.google.com/maps/search/?api=1&query=%E6%97%A5%E6%9C%AC%E9%B0%BB%E4%B8%96%E6%A1%9C+%E5%AF%8C%E5%A3%AB%E5%B1%B1%E5%BA%97+%E5%AF%8C%E5%A3%AB%E5%90%89%E7%94%B0%E5%B8%82%E4%B8%8B%E5%90%89%E7%94%B03-12-80",
             "label": "鰻世櫻地圖"
           },
           {
@@ -1218,7 +1279,7 @@ a { color: var(--blue); }
         "actions": [
           {
             "cls": "map",
-            "href": "https://www.google.com/maps/search/?api=1&query=MeguFuji",
+            "href": "https://www.google.com/maps/search/?api=1&query=MeguFuji+%E5%AF%8C%E5%A3%AB%E5%90%89%E7%94%B0%E5%B8%82",
             "label": "MeguFuji"
           }
         ]
@@ -1238,10 +1299,12 @@ a { color: var(--blue); }
         "actions": [
           {
             "cls": "map",
-            "href": "https://www.google.com/maps/search/?api=1&query=%E6%B2%B3%E5%8F%A3%E6%B9%96%E5%AF%8C%E5%A3%AB%E5%B1%B1%E3%83%91%E3%83%8E%E3%83%A9%E3%83%9E%E3%83%AD%E3%83%BC%E3%83%97%E3%82%A6%E3%82%A7%E3%82%A4",
-            "label": "纜車地圖"
+            "href": "https://www.google.com/maps/search/?api=1&query=%E6%B2%B3%E5%8F%A3%E6%B9%96%E5%AF%8C%E5%A3%AB%E5%B1%B1%E3%83%91%E3%83%8E%E3%83%A9%E3%83%9E%E3%83%AD%E3%83%BC%E3%83%97%E3%82%A6%E3%82%A7%E3%82%A4+%E5%AF%8C%E5%A3%AB%E6%B2%B3%E5%8F%A3%E6%B9%96%E7%94%BA",
+            "label": "纜車地圖",
+            "photo": "images/p-ropeway.jpg"
           }
-        ]
+        ],
+        "photo": "images/p-ropeway.jpg"
       },
       {
         "id": "d207-8",
@@ -1257,7 +1320,7 @@ a { color: var(--blue); }
         "actions": [
           {
             "cls": "map",
-            "href": "https://www.google.com/maps/search/?api=1&query=%E7%9F%B3%E3%81%93%E3%82%8D%E9%A4%A8+%E6%B2%B3%E5%8F%A3%E6%B9%96",
+            "href": "https://www.google.com/maps/search/?api=1&query=%E7%9F%B3%E3%81%93%E3%82%8D%E9%A4%A8+%E5%AF%8C%E5%A3%AB%E6%B2%B3%E5%8F%A3%E6%B9%96%E7%94%BA%E5%B0%8F%E7%AB%8B1221-1",
             "label": "石ころ館地圖"
           }
         ]
@@ -1276,7 +1339,7 @@ a { color: var(--blue); }
         "actions": [
           {
             "cls": "map",
-            "href": "https://www.google.com/maps/search/?api=1&query=JUKAI+%E5%AF%8C%E5%A3%AB%E5%90%89%E7%94%B0",
+            "href": "https://www.google.com/maps/search/?api=1&query=%E5%AF%BF%E6%B5%B7+JUKAI+%E5%AF%8C%E5%A3%AB%E5%90%89%E7%94%B0%E5%B8%82%E4%B8%8A%E5%90%89%E7%94%B0%E6%9D%B11%E4%B8%81%E7%9B%AE1-52",
             "label": "JUKAI 地圖"
           },
           {
@@ -1300,7 +1363,7 @@ a { color: var(--blue); }
         "actions": [
           {
             "cls": "map",
-            "href": "https://www.google.com/maps/search/?api=1&query=%E3%83%95%E3%82%A9%E3%83%AC%E3%82%B9%E3%83%88%E3%83%A2%E3%83%BC%E3%83%AB%E5%AF%8C%E5%A3%AB%E6%B2%B3%E5%8F%A3%E6%B9%96",
+            "href": "https://www.google.com/maps/search/?api=1&query=%E3%83%95%E3%82%A9%E3%83%AC%E3%82%B9%E3%83%88%E3%83%A2%E3%83%BC%E3%83%AB%E5%AF%8C%E5%A3%AB%E6%B2%B3%E5%8F%A3%E6%B9%96+%E5%AF%8C%E5%A3%AB%E6%B2%B3%E5%8F%A3%E6%B9%96%E7%94%BA%E5%B0%8F%E7%AB%8B8017-1",
             "label": "Forest Mall 地圖"
           },
           {
@@ -1334,7 +1397,7 @@ a { color: var(--blue); }
         "actions": [
           {
             "cls": "map",
-            "href": "https://www.google.com/maps/search/?api=1&query=%E3%83%AD%E3%83%BC%E3%82%BD%E3%83%B3%E6%B2%B3%E5%8F%A3%E6%B9%96%E9%A7%85%E5%89%8D%E5%BA%97",
+            "href": "https://www.google.com/maps/search/?api=1&query=%E3%83%AD%E3%83%BC%E3%82%BD%E3%83%B3%E6%B2%B3%E5%8F%A3%E6%B9%96%E9%A7%85%E5%89%8D%E5%BA%97+%E5%AF%8C%E5%A3%AB%E6%B2%B3%E5%8F%A3%E6%B9%96%E7%94%BA%E8%88%B9%E6%B4%A53495-2",
             "label": "Lawson 地圖"
           }
         ]
@@ -1351,15 +1414,18 @@ a { color: var(--blue); }
         "actions": [
           {
             "cls": "map",
-            "href": "https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E7%9F%B3%E5%85%AC%E5%9C%92+%E6%B2%B3%E5%8F%A3%E6%B9%96",
-            "label": "大石公園"
+            "href": "https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E7%9F%B3%E5%85%AC%E5%9C%92+%E5%AF%8C%E5%A3%AB%E6%B2%B3%E5%8F%A3%E6%B9%96%E7%94%BA%E5%A4%A7%E7%9F%B3",
+            "label": "大石公園",
+            "photo": "images/p-oishi.jpg"
           },
           {
             "cls": "map",
-            "href": "https://www.google.com/maps/search/?api=1&query=%E6%B2%B3%E5%8F%A3%E6%B9%96%E8%87%AA%E7%84%B6%E7%94%9F%E6%B4%BB%E9%A4%A8",
-            "label": "自然生活館"
+            "href": "https://www.google.com/maps/search/?api=1&query=%E6%B2%B3%E5%8F%A3%E6%B9%96%E8%87%AA%E7%84%B6%E7%94%9F%E6%B4%BB%E9%A4%A8+%E5%AF%8C%E5%A3%AB%E6%B2%B3%E5%8F%A3%E6%B9%96%E7%94%BA%E5%A4%A7%E7%9F%B3",
+            "label": "自然生活館",
+            "photo": "images/p-seikatsu.jpg"
           }
-        ]
+        ],
+        "photo": "images/p-oishi.jpg"
       },
       {
         "id": "d208-3",
@@ -1375,7 +1441,7 @@ a { color: var(--blue); }
         "actions": [
           {
             "cls": "map",
-            "href": "https://www.google.com/maps/search/?api=1&query=LAKE+BAKE+%E6%B2%B3%E5%8F%A3%E6%B9%96",
+            "href": "https://www.google.com/maps/search/?api=1&query=LAKE+BAKE+%E3%83%AC%E3%82%A4%E3%82%AF%E3%83%99%E3%82%A4%E3%82%AF+%E5%AF%8C%E5%A3%AB%E6%B2%B3%E5%8F%A3%E6%B9%96%E7%94%BA%E5%A4%A7%E7%9F%B3",
             "label": "LAKE BAKE 地圖"
           }
         ]
@@ -1406,7 +1472,7 @@ a { color: var(--blue); }
         "actions": [
           {
             "cls": "map",
-            "href": "https://www.google.com/maps/search/?api=1&query=%E4%B8%B8%E5%A4%A9+%E5%BF%8D%E8%8D%89",
+            "href": "https://www.google.com/maps/search/?api=1&query=%E4%B8%B8%E5%A4%A9+%E5%BF%8D%E9%87%8E%E6%9D%91%E5%BF%8D%E8%8D%89",
             "label": "丸天地圖"
           },
           {
@@ -1428,15 +1494,18 @@ a { color: var(--blue); }
         "actions": [
           {
             "cls": "map",
-            "href": "https://www.google.com/maps/search/?api=1&query=%E5%BF%8D%E9%87%8E%E5%85%AB%E6%B5%B7",
-            "label": "忍野八海"
+            "href": "https://www.google.com/maps/search/?api=1&query=%E5%BF%8D%E9%87%8E%E5%85%AB%E6%B5%B7+%E5%B1%B1%E6%A2%A8%E7%9C%8C%E5%BF%8D%E9%87%8E%E6%9D%91",
+            "label": "忍野八海",
+            "photo": "images/d3-oshino.jpg"
           },
           {
             "cls": "map",
-            "href": "https://www.google.com/maps/search/?api=1&query=%E5%BF%8D%E8%8D%89%E6%B5%85%E9%96%93%E7%A5%9E%E7%A4%BE",
-            "label": "忍草淺間神社"
+            "href": "https://www.google.com/maps/search/?api=1&query=%E5%BF%8D%E8%8D%89%E6%B5%85%E9%96%93%E7%A5%9E%E7%A4%BE+%E5%BF%8D%E9%87%8E%E6%9D%91",
+            "label": "忍草淺間神社",
+            "photo": "images/p-oshino-jinja.jpg"
           }
-        ]
+        ],
+        "photo": "images/d3-oshino.jpg"
       },
       {
         "id": "d208-7",
@@ -1463,7 +1532,7 @@ a { color: var(--blue); }
         "actions": [
           {
             "cls": "map",
-            "href": "https://www.google.com/maps/search/?api=1&query=Paper+Moon+%E5%B1%B1%E4%B8%AD%E6%B9%96",
+            "href": "https://www.google.com/maps/search/?api=1&query=PAPER+MOON+%E5%B1%B1%E4%B8%AD%E6%B9%96%E6%9D%91%E5%B9%B3%E9%87%8E481-1",
             "label": "Paper Moon 地圖"
           }
         ]
@@ -1482,10 +1551,12 @@ a { color: var(--blue); }
         "actions": [
           {
             "cls": "map",
-            "href": "https://www.google.com/maps/search/?api=1&query=%E5%B1%B1%E4%B8%AD%E6%B9%96",
-            "label": "山中湖地圖"
+            "href": "https://www.google.com/maps/search/?api=1&query=%E5%B1%B1%E4%B8%AD%E6%B9%96%E4%BA%A4%E6%B5%81%E3%83%97%E3%83%A9%E3%82%B6%E3%81%8D%E3%82%89%E3%82%89+%E5%B1%B1%E4%B8%AD%E6%B9%96%E6%9D%91%E5%B9%B3%E9%87%8E479-2",
+            "label": "山中湖地圖",
+            "photo": "images/p-yamanakako.jpg"
           }
-        ]
+        ],
+        "photo": "images/p-yamanakako.jpg"
       },
       {
         "id": "d208-10",
@@ -1502,7 +1573,7 @@ a { color: var(--blue); }
         "actions": [
           {
             "cls": "map",
-            "href": "https://www.google.com/maps/search/?api=1&query=%E7%82%89%E3%81%B0%E3%81%9F%E7%84%BC+%E5%AF%8C%E4%B9%85%E6%9D%BE",
+            "href": "https://www.google.com/maps/search/?api=1&query=%E7%82%89%E3%81%B0%E3%81%9F%E7%84%BC+%E5%AF%8C%E4%B9%85%E6%9D%BE+%E5%AF%8C%E5%A3%AB%E5%90%89%E7%94%B0%E5%B8%82%E4%B8%8B%E5%90%89%E7%94%B04-2-30",
             "label": "富久松地圖"
           },
           {
@@ -1529,12 +1600,12 @@ a { color: var(--blue); }
         "actions": [
           {
             "cls": "map",
-            "href": "https://www.google.com/maps/search/?api=1&query=%E3%83%95%E3%82%A9%E3%83%AC%E3%82%B9%E3%83%88%E3%83%A2%E3%83%BC%E3%83%AB%E5%AF%8C%E5%A3%AB%E6%B2%B3%E5%8F%A3%E6%B9%96",
+            "href": "https://www.google.com/maps/search/?api=1&query=%E3%83%95%E3%82%A9%E3%83%AC%E3%82%B9%E3%83%88%E3%83%A2%E3%83%BC%E3%83%AB%E5%AF%8C%E5%A3%AB%E6%B2%B3%E5%8F%A3%E6%B9%96+%E5%AF%8C%E5%A3%AB%E6%B2%B3%E5%8F%A3%E6%B9%96%E7%94%BA%E5%B0%8F%E7%AB%8B8017-1",
             "label": "Forest Mall"
           },
           {
             "cls": "map",
-            "href": "https://www.google.com/maps/search/?api=1&query=Ogino+%E6%B2%B3%E5%8F%A3%E6%B9%96%E5%BA%97",
+            "href": "https://www.google.com/maps/search/?api=1&query=%E3%82%AA%E3%82%AE%E3%83%8E%E6%B2%B3%E5%8F%A3%E6%B9%96%E5%BA%97+%E5%AF%8C%E5%A3%AB%E6%B2%B3%E5%8F%A3%E6%B9%96%E7%94%BA%E8%88%B9%E6%B4%A5545-3",
             "label": "Ogino"
           }
         ]
@@ -1563,7 +1634,7 @@ a { color: var(--blue); }
         "actions": [
           {
             "cls": "map",
-            "href": "https://www.google.com/maps/search/?api=1&query=%E3%83%AD%E3%83%BC%E3%82%BD%E3%83%B3%E6%B2%B3%E5%8F%A3%E6%B9%96%E9%A7%85%E5%89%8D%E5%BA%97",
+            "href": "https://www.google.com/maps/search/?api=1&query=%E3%83%AD%E3%83%BC%E3%82%BD%E3%83%B3%E6%B2%B3%E5%8F%A3%E6%B9%96%E9%A7%85%E5%89%8D%E5%BA%97+%E5%AF%8C%E5%A3%AB%E6%B2%B3%E5%8F%A3%E6%B9%96%E7%94%BA%E8%88%B9%E6%B4%A53495-2",
             "label": "Lawson 地圖"
           }
         ]
@@ -1580,10 +1651,12 @@ a { color: var(--blue); }
         "actions": [
           {
             "cls": "map",
-            "href": "https://www.google.com/maps/search/?api=1&query=%E6%B2%B3%E5%8F%A3%E6%B9%96",
-            "label": "河口湖地圖"
+            "href": "https://www.google.com/maps/search/?api=1&query=%E6%B2%B3%E5%8F%A3%E6%B9%96%E5%A4%A7%E6%A9%8B+%E5%AF%8C%E5%A3%AB%E6%B2%B3%E5%8F%A3%E6%B9%96%E7%94%BA",
+            "label": "河口湖地圖",
+            "photo": "images/p-ohashi.jpg"
           }
-        ]
+        ],
+        "photo": "images/p-ohashi.jpg"
       },
       {
         "id": "d209-3",
@@ -1599,12 +1672,12 @@ a { color: var(--blue); }
         "actions": [
           {
             "cls": "map",
-            "href": "https://www.google.com/maps/search/?api=1&query=%E3%81%BB%E3%81%86%E3%81%A8%E3%81%86%E4%B8%8D%E5%8B%95+%E6%9D%B1%E6%81%8B%E8%B7%AF%E5%BA%97",
+            "href": "https://www.google.com/maps/search/?api=1&query=%E3%81%BB%E3%81%86%E3%81%A8%E3%81%86%E4%B8%8D%E5%8B%95+%E6%9D%B1%E6%81%8B%E8%B7%AF%E5%BA%97+%E5%AF%8C%E5%A3%AB%E6%B2%B3%E5%8F%A3%E6%B9%96%E7%94%BA%E8%88%B9%E6%B4%A5%E6%9D%B1%E6%81%8B%E8%B7%AF2458",
             "label": "東恋路店"
           },
           {
             "cls": "map",
-            "href": "https://www.google.com/maps/search/?api=1&query=%E5%B0%8F%E4%BD%9C+%E6%B2%B3%E5%8F%A3%E6%B9%96%E5%BA%97",
+            "href": "https://www.google.com/maps/search/?api=1&query=%E7%94%B2%E5%B7%9E%E3%81%BB%E3%81%86%E3%81%A8%E3%81%86+%E5%B0%8F%E4%BD%9C+%E6%B2%B3%E5%8F%A3%E6%B9%96%E5%BA%97+%E5%AF%8C%E5%A3%AB%E6%B2%B3%E5%8F%A3%E6%B9%96%E7%94%BA%E8%88%B9%E6%B4%A51638-1",
             "label": "小作河口湖店"
           },
           {
@@ -1628,10 +1701,12 @@ a { color: var(--blue); }
         "actions": [
           {
             "cls": "map",
-            "href": "https://www.google.com/maps/search/?api=1&query=%E7%99%BD%E7%B3%B8%E3%81%AE%E6%BB%9D+%E5%AF%8C%E5%A3%AB%E5%AE%AE",
-            "label": "白糸之瀑"
+            "href": "https://www.google.com/maps/search/?api=1&query=%E7%99%BD%E7%B3%B8%E3%81%AE%E6%BB%9D+%E9%9D%99%E5%B2%A1%E7%9C%8C%E5%AF%8C%E5%A3%AB%E5%AE%AE%E5%B8%82",
+            "label": "白糸之瀑",
+            "photo": "images/d4-shiraito.jpg"
           }
-        ]
+        ],
+        "photo": "images/d4-shiraito.jpg"
       },
       {
         "id": "d209-5",
@@ -1645,10 +1720,12 @@ a { color: var(--blue); }
         "actions": [
           {
             "cls": "map",
-            "href": "https://www.google.com/maps/search/?api=1&query=HOTEL+CLAD+%E5%BE%A1%E6%AE%BF%E5%A0%B4",
-            "label": "飯店地圖"
+            "href": "https://www.google.com/maps/search/?api=1&query=HOTEL+CLAD+%E3%83%9B%E3%83%86%E3%83%AB%E3%82%AF%E3%83%A9%E3%83%83%E3%83%89+%E5%BE%A1%E6%AE%BF%E5%A0%B4%E5%B8%82%E6%B7%B1%E6%B2%A22839-1",
+            "label": "飯店地圖",
+            "photo": "images/p-hotel-clad.jpg"
           }
-        ]
+        ],
+        "photo": "images/p-hotel-clad.jpg"
       },
       {
         "id": "d209-6",
@@ -1665,10 +1742,12 @@ a { color: var(--blue); }
         "actions": [
           {
             "cls": "map",
-            "href": "https://www.google.com/maps/search/?api=1&query=%E5%BE%A1%E6%AE%BF%E5%A0%B4%E3%83%97%E3%83%AC%E3%83%9F%E3%82%A2%E3%83%A0%E3%83%BB%E3%82%A2%E3%82%A6%E3%83%88%E3%83%AC%E3%83%83%E3%83%88",
-            "label": "Outlet 地圖"
+            "href": "https://www.google.com/maps/search/?api=1&query=%E5%BE%A1%E6%AE%BF%E5%A0%B4%E3%83%97%E3%83%AC%E3%83%9F%E3%82%A2%E3%83%A0%E3%83%BB%E3%82%A2%E3%82%A6%E3%83%88%E3%83%AC%E3%83%83%E3%83%88+%E5%BE%A1%E6%AE%BF%E5%A0%B4%E5%B8%82%E6%B7%B1%E6%B2%A2",
+            "label": "Outlet 地圖",
+            "photo": "images/p-outlet.jpg"
           }
-        ]
+        ],
+        "photo": "images/p-outlet.jpg"
       },
       {
         "id": "d209-7",
@@ -1682,7 +1761,7 @@ a { color: var(--blue); }
         "actions": [
           {
             "cls": "map",
-            "href": "https://www.google.com/maps/search/?api=1&query=%E3%83%9E%E3%83%83%E3%82%AF%E3%82%B9%E3%83%90%E3%83%AA%E3%83%A5%E5%BE%A1%E6%AE%BF%E5%A0%B4%E8%90%A9%E5%8E%9F%E5%BA%97",
+            "href": "https://www.google.com/maps/search/?api=1&query=%E3%83%9E%E3%83%83%E3%82%AF%E3%82%B9%E3%83%90%E3%83%AA%E3%83%A5%E5%BE%A1%E6%AE%BF%E5%A0%B4%E8%90%A9%E5%8E%9F%E5%BA%97+%E5%BE%A1%E6%AE%BF%E5%A0%B4%E5%B8%82%E8%90%A9%E5%8E%9F853-1",
             "label": "萩原店"
           },
           {
@@ -1692,7 +1771,7 @@ a { color: var(--blue); }
           },
           {
             "cls": "map",
-            "href": "https://www.google.com/maps/search/?api=1&query=%E3%83%95%E3%83%BC%E3%83%89%E3%82%B9%E3%83%88%E3%82%A2%E3%81%82%E3%81%8A%E3%81%8D+%E5%BE%A1%E6%AE%BF%E5%A0%B4%E5%BA%97",
+            "href": "https://www.google.com/maps/search/?api=1&query=%E3%83%95%E3%83%BC%E3%83%89%E3%82%B9%E3%83%88%E3%82%A2%E3%81%82%E3%81%8A%E3%81%8D+%E5%BE%A1%E6%AE%BF%E5%A0%B4%E5%BA%97+%E5%BE%A1%E6%AE%BF%E5%A0%B4%E5%B8%82%E5%B7%9D%E5%B3%B6%E7%94%B0897-1",
             "label": "Aoki"
           },
           {
@@ -1702,7 +1781,7 @@ a { color: var(--blue); }
           },
           {
             "cls": "map",
-            "href": "https://www.google.com/maps/search/?api=1&query=%E3%82%A8%E3%82%B9%E3%83%9D%E3%83%83%E3%83%88+%E5%BE%A1%E6%AE%BF%E5%A0%B4%E5%BA%97",
+            "href": "https://www.google.com/maps/search/?api=1&query=%E3%82%A8%E3%82%B9%E3%83%9D%E3%83%83%E3%83%88%E5%BE%A1%E6%AE%BF%E5%A0%B4%E5%BA%97+%E5%BE%A1%E6%AE%BF%E5%A0%B4%E5%B8%82%E5%B7%9D%E5%B3%B6%E7%94%B0971-1",
             "label": "ESPOT"
           },
           {
@@ -1765,15 +1844,17 @@ a { color: var(--blue); }
         "actions": [
           {
             "cls": "map",
-            "href": "https://www.google.com/maps/search/?api=1&query=%E7%AE%B1%E6%A0%B9%E6%B9%AF%E6%9C%AC%E9%A7%85",
-            "label": "箱根湯本駅"
+            "href": "https://www.google.com/maps/search/?api=1&query=%E7%AE%B1%E6%A0%B9%E6%B9%AF%E6%9C%AC%E9%A7%85+%E7%AE%B1%E6%A0%B9%E7%94%BA",
+            "label": "箱根湯本駅",
+            "photo": "images/p-hakone-yumoto.jpg"
           },
           {
             "cls": "link",
             "href": "https://www.hakonenavi.jp/hakone-ropeway/",
             "label": "箱根ナビ運行"
           }
-        ]
+        ],
+        "photo": "images/p-hakone-yumoto.jpg"
       },
       {
         "id": "d210-3",
@@ -1787,10 +1868,12 @@ a { color: var(--blue); }
         "actions": [
           {
             "cls": "map",
-            "href": "https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E6%B6%8C%E8%B0%B7",
-            "label": "大涌谷地圖"
+            "href": "https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E6%B6%8C%E8%B0%B7+%E7%AE%B1%E6%A0%B9%E7%94%BA",
+            "label": "大涌谷地圖",
+            "photo": "images/d5-owakudani.jpg"
           }
-        ]
+        ],
+        "photo": "images/d5-owakudani.jpg"
       },
       {
         "id": "d210-4",
@@ -1807,25 +1890,29 @@ a { color: var(--blue); }
         "actions": [
           {
             "cls": "map",
-            "href": "https://www.google.com/maps/search/?api=1&query=%E6%A1%83%E6%BA%90%E5%8F%B0+%E7%AE%B1%E6%A0%B9",
-            "label": "桃源台"
+            "href": "https://www.google.com/maps/search/?api=1&query=%E6%A1%83%E6%BA%90%E5%8F%B0%E9%A7%85+%E7%AE%B1%E6%A0%B9%E7%94%BA",
+            "label": "桃源台",
+            "photo": "images/p-togendai.jpg"
           },
           {
             "cls": "map",
-            "href": "https://www.google.com/maps/search/?api=1&query=%E7%AE%B1%E6%A0%B9%E7%A5%9E%E7%A4%BE",
-            "label": "箱根神社"
+            "href": "https://www.google.com/maps/search/?api=1&query=%E7%AE%B1%E6%A0%B9%E7%A5%9E%E7%A4%BE+%E7%AE%B1%E6%A0%B9%E7%94%BA%E5%85%83%E7%AE%B1%E6%A0%B9",
+            "label": "箱根神社",
+            "photo": "images/p-hakone-jinja.jpg"
           },
           {
             "cls": "map",
-            "href": "https://www.google.com/maps/search/?api=1&query=%E6%88%90%E5%B7%9D%E7%BE%8E%E8%A1%93%E9%A4%A8",
-            "label": "成川美術館"
+            "href": "https://www.google.com/maps/search/?api=1&query=%E6%88%90%E5%B7%9D%E7%BE%8E%E8%A1%93%E9%A4%A8+%E7%AE%B1%E6%A0%B9%E7%94%BA%E5%85%83%E7%AE%B1%E6%A0%B9570",
+            "label": "成川美術館",
+            "photo": "images/p-narukawa.jpg"
           },
           {
             "cls": "map",
-            "href": "https://www.google.com/maps/search/?api=1&query=%E7%AE%B1%E6%A0%B9%E4%B9%9D%E9%A0%AD%E9%BE%8D%E3%81%AE%E6%A3%AE",
+            "href": "https://www.google.com/maps/search/?api=1&query=%E7%AE%B1%E6%A0%B9%E4%B9%9D%E9%A0%AD%E9%BE%8D%E3%81%AE%E6%A3%AE+%E7%AE%B1%E6%A0%B9%E7%94%BA%E5%85%83%E7%AE%B1%E6%A0%B9110",
             "label": "九頭龍の森"
           }
-        ]
+        ],
+        "photo": "images/p-togendai.jpg"
       },
       {
         "id": "d210-5",
@@ -1839,10 +1926,12 @@ a { color: var(--blue); }
         "actions": [
           {
             "cls": "map",
-            "href": "https://www.google.com/maps/search/?api=1&query=HOTEL+CLAD+%E5%BE%A1%E6%AE%BF%E5%A0%B4",
-            "label": "HOTEL CLAD"
+            "href": "https://www.google.com/maps/search/?api=1&query=HOTEL+CLAD+%E3%83%9B%E3%83%86%E3%83%AB%E3%82%AF%E3%83%A9%E3%83%83%E3%83%89+%E5%BE%A1%E6%AE%BF%E5%A0%B4%E5%B8%82%E6%B7%B1%E6%B2%A22839-1",
+            "label": "HOTEL CLAD",
+            "photo": "images/p-hotel-clad.jpg"
           }
-        ]
+        ],
+        "photo": "images/p-hotel-clad.jpg"
       },
       {
         "id": "d210-6",
@@ -1856,15 +1945,17 @@ a { color: var(--blue); }
         "actions": [
           {
             "cls": "map",
-            "href": "https://www.google.com/maps/search/?api=1&query=%E5%BE%A1%E6%AE%BF%E5%A0%B4%E3%83%97%E3%83%AC%E3%83%9F%E3%82%A2%E3%83%A0%E3%83%BB%E3%82%A2%E3%82%A6%E3%83%88%E3%83%AC%E3%83%83%E3%83%88",
-            "label": "Outlet"
+            "href": "https://www.google.com/maps/search/?api=1&query=%E5%BE%A1%E6%AE%BF%E5%A0%B4%E3%83%97%E3%83%AC%E3%83%9F%E3%82%A2%E3%83%A0%E3%83%BB%E3%82%A2%E3%82%A6%E3%83%88%E3%83%AC%E3%83%83%E3%83%88+%E5%BE%A1%E6%AE%BF%E5%A0%B4%E5%B8%82%E6%B7%B1%E6%B2%A2",
+            "label": "Outlet",
+            "photo": "images/p-outlet.jpg"
           },
           {
             "cls": "map",
-            "href": "https://www.google.com/maps/search/?api=1&query=%E3%83%9E%E3%83%83%E3%82%AF%E3%82%B9%E3%83%90%E3%83%AA%E3%83%A5%E5%BE%A1%E6%AE%BF%E5%A0%B4%E8%90%A9%E5%8E%9F%E5%BA%97",
+            "href": "https://www.google.com/maps/search/?api=1&query=%E3%83%9E%E3%83%83%E3%82%AF%E3%82%B9%E3%83%90%E3%83%AA%E3%83%A5%E5%BE%A1%E6%AE%BF%E5%A0%B4%E8%90%A9%E5%8E%9F%E5%BA%97+%E5%BE%A1%E6%AE%BF%E5%A0%B4%E5%B8%82%E8%90%A9%E5%8E%9F853-1",
             "label": "萩原店"
           }
-        ]
+        ],
+        "photo": "images/p-outlet.jpg"
       }
     ]
   },
@@ -1890,10 +1981,12 @@ a { color: var(--blue); }
         "actions": [
           {
             "cls": "map",
-            "href": "https://www.google.com/maps/search/?api=1&query=HOTEL+CLAD+%E5%BE%A1%E6%AE%BF%E5%A0%B4",
-            "label": "飯店地圖"
+            "href": "https://www.google.com/maps/search/?api=1&query=HOTEL+CLAD+%E3%83%9B%E3%83%86%E3%83%AB%E3%82%AF%E3%83%A9%E3%83%83%E3%83%89+%E5%BE%A1%E6%AE%BF%E5%A0%B4%E5%B8%82%E6%B7%B1%E6%B2%A22839-1",
+            "label": "飯店地圖",
+            "photo": "images/p-hotel-clad.jpg"
           }
-        ]
+        ],
+        "photo": "images/p-hotel-clad.jpg"
       },
       {
         "id": "d211-2",
@@ -1918,7 +2011,7 @@ a { color: var(--blue); }
         "actions": [
           {
             "cls": "map",
-            "href": "https://www.google.com/maps/search/?api=1&query=%E3%82%AA%E3%83%AA%E3%83%83%E3%82%AF%E3%82%B9%E3%83%AC%E3%83%B3%E3%82%BF%E3%82%AB%E3%83%BC+%E6%88%90%E7%94%B0%E5%9B%BD%E9%9A%9B%E7%A9%BA%E6%B8%AF%E5%BA%97",
+            "href": "https://www.google.com/maps/search/?api=1&query=%E3%82%AA%E3%83%AA%E3%83%83%E3%82%AF%E3%82%B9%E3%83%AC%E3%83%B3%E3%82%BF%E3%82%AB%E3%83%BC+%E6%88%90%E7%94%B0%E5%9B%BD%E9%9A%9B%E7%A9%BA%E6%B8%AF%E5%BA%97+%E5%8D%83%E8%91%89%E7%9C%8C%E6%88%90%E7%94%B0%E5%B8%82%E9%A7%92%E4%BA%95%E9%87%8E1373-7",
             "label": "還車店地圖"
           }
         ]
@@ -1935,10 +2028,12 @@ a { color: var(--blue); }
         "actions": [
           {
             "cls": "map",
-            "href": "https://www.google.com/maps/search/?api=1&query=%E6%88%90%E7%94%B0%E7%A9%BA%E6%B8%AF+%E7%AC%AC2%E6%97%85%E5%AE%A2%E3%82%BF%E3%83%BC%E3%83%9F%E3%83%8A%E3%83%AB",
-            "label": "T2 地圖"
+            "href": "https://www.google.com/maps/search/?api=1&query=%E6%88%90%E7%94%B0%E5%9B%BD%E9%9A%9B%E7%A9%BA%E6%B8%AF+%E7%AC%AC2%E6%97%85%E5%AE%A2%E3%82%BF%E3%83%BC%E3%83%9F%E3%83%8A%E3%83%AB",
+            "label": "T2 地圖",
+            "photo": "images/d6-narita.jpg"
           }
-        ]
+        ],
+        "photo": "images/d6-narita.jpg"
       },
       {
         "id": "d211-5",
@@ -1987,7 +2082,23 @@ a { color: var(--blue); }
     { caption: "D3 忍野八海", artist: "lumoplank", license: "CC0", url: "https://commons.wikimedia.org/wiki/File:Oshino_Hakkai_-_Oshino6878.jpg" },
     { caption: "D4 白糸の滝", artist: "Saigen Jiro", license: "CC0", url: "https://commons.wikimedia.org/wiki/File:Shiraito_Falls_(Shizuoka),_zenkei-1.jpg" },
     { caption: "D5 大涌谷", artist: "Joli Rumi", license: "CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:A_view_of_Owakudani_-_a_volcanic_valley_with_active_sulphur_vents_in_Hakone,_Japan.jpg" },
-    { caption: "D6 成田機場", artist: "LMP 2001", license: "CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:Narita_Airport_Terminal_2_front_2025-05-28.jpg" }
+    { caption: "D6 成田機場", artist: "LMP 2001", license: "CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:Narita_Airport_Terminal_2_front_2025-05-28.jpg" },
+    { caption: "產屋ヶ崎", artist: "Volfgang", license: "CC BY-SA 3.0", url: "https://commons.wikimedia.org/wiki/File:Mt._Fuji_view_from_Lake_Kawaguchi.jpg" },
+    { caption: "河口湖大橋", artist: "Alpsdake", license: "CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:Kawaguchiko_Bridge_s2.JPG" },
+    { caption: "河口湖富士山パノラマロープウェイ", artist: "663highland", license: "CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:170505_Kachikachiyama_Ropeway_Lake_Kawaguchi_Japan07s3.jpg" },
+    { caption: "富士山駅", artist: "ShutetsuTrain", license: "CC BY 4.0", url: "https://commons.wikimedia.org/wiki/File:%E5%AF%8C%E5%A3%AB%E5%B1%B1%E9%A7%85_%E9%A7%85%E8%88%8E%EF%BC%882026%E5%B9%B410%E6%9C%8813%E6%97%A5%E6%92%AE%E5%BD%B1%EF%BC%89.jpg" },
+    { caption: "下吉田駅", artist: "Kounoichi", license: "CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:Fujikyuko_Shimoyoshida_Sta_20161026.jpg" },
+    { caption: "金鳥居", artist: "Katorisi", license: "CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:Kana-dorii_%26_Mt,Fuji,Fuji-yoshida,Japan.JPG" },
+    { caption: "大石公園", artist: "Alpsdake", license: "CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:Mount_Fuji_from_Oishi_Park.jpg" },
+    { caption: "河口湖自然生活館", artist: "663highland", license: "CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:170505_Kawaguchiko_Natural_Living_Center_Fujikawaguchiko_Yamanashi_pref_Japan01s3.jpg" },
+    { caption: "忍草浅間神社", artist: "663highland", license: "CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:231028_Sengen-jinja_Shibokusa_Oshino_Yamanashi_pref_Japan01s3.jpg" },
+    { caption: "山中湖", artist: "Alpsdake", license: "CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:Mount_Fuji_and_Lake_Yamanaka_(2015-11-21).jpg" },
+    { caption: "HOTEL CLAD", artist: "lazy fri13th", license: "CC BY 2.0", url: "https://commons.wikimedia.org/wiki/File:Hotel_Clad_in_Gotemba_(1)_Apr_3,_2021.jpg" },
+    { caption: "御殿場プレミアム・アウトレット", artist: "Jungle", license: "CC BY-SA 3.0", url: "https://commons.wikimedia.org/wiki/File:Gotemba_premium_outlets1.jpg" },
+    { caption: "箱根湯本駅", artist: "Smiley.toerist", license: "CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:Hakone-Yumoto_station_2024.jpg" },
+    { caption: "桃源台・箱根海賊船", artist: "そらみみ", license: "CC BY-SA 3.0", url: "https://commons.wikimedia.org/wiki/File:Lake_Ashinoko_from_Togendai_Port_and_Hakone_Sightseeing_Cruise_1.JPG" },
+    { caption: "箱根神社 平和の鳥居", artist: "Daderot", license: "CC0", url: "https://commons.wikimedia.org/wiki/File:Hakone-jinja_torii_-_Hakone,_Japan_-_DSC05478.jpg" },
+    { caption: "成川美術館", artist: "663highland", license: "CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:230909_Narukawa_Art_Museum_Hakone_Japan01s3.jpg" }
   ];
 
   const ICONS = {
@@ -2120,7 +2231,21 @@ a { color: var(--blue); }
     var acts = (s.actions || []).map(function (a) {
       return '<a class="' + (a.cls || "map") + '" href="' + esc(a.href) + '"' + (a.href.indexOf("http") === 0 ? ' target="_blank" rel="noopener"' : "") + ">" + esc(a.label) + "</a>";
     }).join("");
+    var photos = [];
+    if (s.photo) photos.push({ src: s.photo, alt: s.title });
+    (s.actions || []).forEach(function (a) {
+      if (a.photo && !photos.some(function (p) { return p.src === a.photo; })) {
+        photos.push({ src: a.photo, alt: a.label || s.title });
+      }
+    });
     var detailInner = "";
+    if (photos.length) {
+      detailInner += '<div class="stop-photos' + (photos.length > 1 ? " multi" : "") + '">';
+      photos.forEach(function (p) {
+        detailInner += '<img src="' + esc(p.src) + '" alt="' + esc(p.alt) + '">';
+      });
+      detailInner += "</div>";
+    }
     if (s.note) detailInner += "<p>" + esc(s.note) + "</p>";
     if (chips) detailInner += '<div class="chips">' + chips + "</div>";
     if (acts) detailInner += '<div class="actions">' + acts + "</div>";
@@ -2196,11 +2321,30 @@ a { color: var(--blue); }
         var maps = (s.actions || []).filter(function (a) { return a.cls === "map"; });
         if (!maps.length) return;
         any = true;
-        html += '<div class="map-card"><div class="when" style="font-weight:800;font-variant-numeric:tabular-nums">' + esc(s.time) + "　" + esc(s.title) + "</div>";
+        var photos = [];
+        if (s.photo) photos.push({ src: s.photo, alt: s.title });
+        maps.forEach(function (a) {
+          if (a.photo && !photos.some(function (p) { return p.src === a.photo; })) {
+            photos.push({ src: a.photo, alt: a.label || s.title });
+          }
+        });
+        html += '<div class="map-card">';
+        if (photos.length) {
+          html += '<div class="map-photo"><img src="' + esc(photos[0].src) + '" alt="' + esc(photos[0].alt) + '"></div>';
+        }
+        html += '<div class="map-body"><div class="when" style="font-weight:800;font-variant-numeric:tabular-nums">' + esc(s.time) + "　" + esc(s.title) + "</div>";
         html += '<div class="actions" style="margin-top:10px">';
         maps.forEach(function (a) {
           html += '<a class="map" href="' + esc(a.href) + '" target="_blank" rel="noopener">' + esc(a.label) + "</a>";
         });
+        html += "</div>";
+        if (photos.length > 1) {
+          html += '<div class="map-thumbs">';
+          photos.slice(1).forEach(function (p) {
+            html += '<img src="' + esc(p.src) + '" alt="' + esc(p.alt) + '">';
+          });
+          html += "</div>";
+        }
         html += "</div></div>";
       });
       if (!any) html += '<p class="lede">這天沒有地圖連結的地點。</p>';
@@ -2225,7 +2369,7 @@ a { color: var(--blue); }
       ["河口湖", "MeguFuji<br>2 月 6 日 15:00 入住，2 月 9 日 10:00 退房"],
       ["御殿場", "HOTEL CLAD（Outlet 旁）<br>2 月 9 日 15:00 入住，2 月 11 日 10:00 退房<br>回程 07:00 出發，請前一晚先結帳"]
     ]);
-    html += '<div class="actions"><a class="map" href="https://www.google.com/maps/search/?api=1&query=MeguFuji" target="_blank" rel="noopener">MeguFuji 地圖</a><a class="map" href="https://www.google.com/maps/search/?api=1&query=HOTEL+CLAD+%E5%BE%A1%E6%AE%BF%E5%A0%B4" target="_blank" rel="noopener">HOTEL CLAD 地圖</a></div>';
+    html += '<div class="actions"><a class="map" href="https://www.google.com/maps/search/?api=1&query=MeguFuji+%E5%AF%8C%E5%A3%AB%E5%90%89%E7%94%B0%E5%B8%82" target="_blank" rel="noopener">MeguFuji 地圖</a><a class="map" href="https://www.google.com/maps/search/?api=1&query=HOTEL+CLAD+%E3%83%9B%E3%83%86%E3%83%AB%E3%82%AF%E3%83%A9%E3%83%83%E3%83%89+%E5%BE%A1%E6%AE%BF%E5%A0%B4%E5%B8%82%E6%B7%B1%E6%B2%A22839-1" target="_blank" rel="noopener">HOTEL CLAD 地圖</a></div>';
 
     html += "<h2>租車</h2>";
     html += kv([
@@ -2239,7 +2383,7 @@ a { color: var(--blue); }
       ["取消", "1 月 30 日以前免費；6–3 天前 20%，2–1 天前 30%，當天 50%，上限 ¥13,200"],
       ["駕駛與證件", "只有一位駕駛。取車帶護照、台灣駕照、日文譯本和確認信"]
     ]);
-    html += '<div class="actions"><a class="map" href="https://www.google.com/maps/search/?api=1&query=%E3%82%AA%E3%83%AA%E3%83%83%E3%82%AF%E3%82%B9%E3%83%AC%E3%83%B3%E3%82%BF%E3%82%AB%E3%83%BC+%E6%88%90%E7%94%B0%E5%9B%BD%E9%9A%9B%E7%A9%BA%E6%B8%AF%E5%BA%97" target="_blank" rel="noopener">成田空港店地圖</a></div>';
+    html += '<div class="actions"><a class="map" href="https://www.google.com/maps/search/?api=1&query=%E3%82%AA%E3%83%AA%E3%83%83%E3%82%AF%E3%82%B9%E3%83%AC%E3%83%B3%E3%82%BF%E3%82%AB%E3%83%BC+%E6%88%90%E7%94%B0%E5%9B%BD%E9%9A%9B%E7%A9%BA%E6%B8%AF%E5%BA%97+%E5%8D%83%E8%91%89%E7%9C%8C%E6%88%90%E7%94%B0%E5%B8%82%E9%A7%92%E4%BA%95%E9%87%8E1373-7" target="_blank" rel="noopener">成田空港店地圖</a></div>';
 
     html += "<h2>還要訂的位子</h2>";
     html += infoCard("鰻世櫻 · 2/7 11:00", "8 席，一定要先用 TableCheck 訂。", ["一定要訂"], [['link','https://www.tablecheck.com/ja/shops/unagi-yosakura/reserve','TableCheck 訂位']]);
