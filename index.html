@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#1e3a5f">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="富士山行程">
+  <meta name="description" content="2027 年 2 月富士山自駕行程，方便在手機上快速查看。">
+  <title>富士山自駕 2027</title>
+  <link rel="icon" href="icon.png" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <style>
+    :root {
+      --bg: #efe8db;
+      --paper: #fffdf8;
+      --ink: #1c1917;
+      --muted: #57534e;
+      --line: #e7e0d4;
+      --navy: #1e3a5f;
+      --navy-2: #2c5282;
+      --accent: #9f1239;
+      --cash: #9a3412;
+      --book: #1d4ed8;
+      --close: #7c2d12;
+      --extra: #57534e;
+      --ok: #166534;
+      --shadow: 0 1px 2px rgba(28,25,23,.06), 0 8px 24px rgba(28,25,23,.06);
+      --tap: 52px;
+      --pad: max(16px, env(safe-area-inset-left));
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      font-family: "PingFang TC", "Noto Sans TC", "Hiragino Sans CNS", "Microsoft JhengHei", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 1.125rem; /* 18px */
+      line-height: 1.55;
+    }
+    a { color: var(--navy); }
+    header.app {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--navy);
+      color: #fff;
+      padding: calc(10px + env(safe-area-inset-top)) 0 0;
+      box-shadow: 0 2px 12px rgba(15, 23, 42, .25);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 4px var(--pad) 10px;
+    }
+    .brand img { width: 40px; height: 40px; border-radius: 10px; }
+    .brand h1 {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: .02em;
+    }
+    .brand p {
+      margin: 0;
+      font-size: .95rem;
+      opacity: .85;
+    }
+    nav.tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 0 var(--pad) 10px;
+      scrollbar-width: none;
+    }
+    nav.tabs::-webkit-scrollbar { display: none; }
+    nav.tabs button {
+      flex: 0 0 auto;
+      min-height: var(--tap);
+      min-width: var(--tap);
+      padding: 8px 16px;
+      border: 0;
+      border-radius: 999px;
+      background: rgba(255,255,255,.12);
+      color: #fff;
+      font: inherit;
+      font-size: 1.05rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    nav.tabs button[aria-selected="true"] {
+      background: #fff;
+      color: var(--navy);
+    }
+    main {
+      max-width: 42rem;
+      margin: 0 auto;
+      padding: 16px var(--pad) calc(40px + env(safe-area-inset-bottom));
+    }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .lede {
+      margin: 4px 0 16px;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+    h2 {
+      margin: 28px 0 12px;
+      font-size: 1.35rem;
+      color: var(--navy);
+    }
+    h2:first-child { margin-top: 8px; }
+    .card {
+      background: var(--paper);
+      border-radius: 16px;
+      padding: 16px 16px 14px;
+      margin: 0 0 12px;
+      box-shadow: var(--shadow);
+    }
+    .card .time {
+      font-size: 1.7rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--navy);
+      line-height: 1.15;
+      letter-spacing: -.02em;
+    }
+    .card h3 {
+      margin: 4px 0 6px;
+      font-size: 1.2rem;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+    .card .note {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+    .flags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 10px 0 4px;
+    }
+    .flag {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: .9rem;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+    .flag.cash { background: #ffedd5; color: var(--cash); }
+    .flag.book { background: #dbeafe; color: var(--book); }
+    .flag.close { background: #ffedd5; color: var(--close); }
+    .flag.extra { background: #e7e5e4; color: var(--extra); }
+    .flag.warn { background: #fef3c7; color: #92400e; }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .actions a, .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: var(--tap);
+      padding: 10px 16px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1.05rem;
+      border: 0;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .actions a.map, .btn-map {
+      background: var(--navy);
+      color: #fff;
+    }
+    .actions a.tel {
+      background: #ecfdf5;
+      color: var(--ok);
+    }
+    .actions a.link {
+      background: #eff6ff;
+      color: var(--book);
+    }
+    .kv {
+      background: var(--paper);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      margin: 0 0 12px;
+    }
+    .kv div {
+      display: grid;
+      grid-template-columns: 6.5rem 1fr;
+      gap: 8px;
+      padding: 14px 16px;
+      border-top: 1px solid var(--line);
+      align-items: start;
+    }
+    .kv div:first-child { border-top: 0; }
+    .kv dt, .kv .k {
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 1rem;
+    }
+    .kv dd, .kv .v { margin: 0; }
+    .list {
+      background: var(--paper);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      padding: 6px 16px 10px;
+      margin: 0 0 12px;
+    }
+    .list p, .list li { margin: 10px 0; }
+    .list ul { margin: 0; padding-left: 1.2em; }
+    .check {
+      background: var(--paper);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      margin: 0 0 12px;
+      overflow: hidden;
+    }
+    .check label {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px 16px;
+      min-height: var(--tap);
+      border-top: 1px solid var(--line);
+      cursor: pointer;
+    }
+    .check label:first-child { border-top: 0; }
+    .check input {
+      width: 28px;
+      height: 28px;
+      margin: 2px 0 0;
+      flex: 0 0 28px;
+      accent-color: var(--navy);
+    }
+    .check label.is-done span { text-decoration: line-through; color: var(--muted); }
+    .callout {
+      background: #fff7ed;
+      border-left: 6px solid #c2410c;
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin: 0 0 16px;
+    }
+    .callout strong { display: block; margin-bottom: 4px; color: #9a3412; }
+    .foot {
+      margin-top: 28px;
+      color: var(--muted);
+      font-size: .95rem;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <header class="app">
+    <div class="brand">
+      <img src="icon.png" alt="" width="40" height="40">
+      <div>
+        <h1>富士山自駕 2027</h1>
+        <p>2 月 6–11 日 · 2 人 · 日本時間</p>
+      </div>
+    </div>
+    <nav class="tabs" role="tablist" aria-label="行程日期">
+      <button type="button" role="tab" id="tab-overview" aria-controls="panel-overview" data-tab="overview">總覽</button>
+      <button type="button" role="tab" id="tab-d206" aria-controls="panel-d206" data-tab="d206">2/6 六</button>
+      <button type="button" role="tab" id="tab-d207" aria-controls="panel-d207" data-tab="d207">2/7 日</button>
+      <button type="button" role="tab" id="tab-d208" aria-controls="panel-d208" data-tab="d208">2/8 一</button>
+      <button type="button" role="tab" id="tab-d209" aria-controls="panel-d209" data-tab="d209">2/9 二</button>
+      <button type="button" role="tab" id="tab-d210" aria-controls="panel-d210" data-tab="d210">2/10 三</button>
+      <button type="button" role="tab" id="tab-d211" aria-controls="panel-d211" data-tab="d211">2/11 四</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="panel" id="panel-overview" role="tabpanel" aria-labelledby="tab-overview">
+      <p class="lede">機票、兩間飯店與租車都已訂好。下面是出發前還要做的事，以及取還車重點。在 Safari 點「分享」，再選「加入主畫面」，之後就能像 App 一樣打開。</p>
+
+      <div class="callout">
+        <strong>這台車是兩驅加雪胎，不是 4WD</strong>
+        清晨橋面、階梯與陰影處容易有黑冰。若路上掛出「チェーン規制」，只有雪胎也不能上路。2 月 10 日乙女峠或長尾峠結冰時，改走小田原方向，或整天留在御殿場。出發前一天看 JARTIC 與 NEXCO 中日本路況。
+      </div>
+
+      <h2>航班</h2>
+      <div class="kv">
+        <div><span class="k">去程</span><span class="v">台灣虎航 IT200<br>2 月 6 日 桃園 06:35 → 成田 T2 10:35</span></div>
+        <div><span class="k">回程</span><span class="v">星宇航空 JX801<br>2 月 11 日 成田 T2 13:45 → 桃園 16:50<br>當天是日本建國紀念日，往東京方向容易塞車</span></div>
+      </div>
+
+      <h2>住宿</h2>
+      <div class="kv">
+        <div><span class="k">河口湖</span><span class="v">MeguFuji<br>2 月 6 日 15:00 入住，2 月 9 日 10:00 退房</span></div>
+        <div><span class="k">御殿場</span><span class="v">HOTEL CLAD（Outlet 旁）<br>2 月 9 日 15:00 入住，2 月 11 日 10:00 退房<br>回程 07:00 出發，請前一晚先結帳</span></div>
+      </div>
+      <div class="actions">
+        <a class="map" href="https://www.google.com/maps/search/?api=1&query=MeguFuji">MeguFuji 地圖</a>
+        <a class="map" href="https://www.google.com/maps/search/?api=1&query=HOTEL+CLAD+%E5%BE%A1%E6%AE%BF%E5%A0%B4">HOTEL CLAD 地圖</a>
+      </div>
+
+      <h2>租車</h2>
+      <div class="kv">
+        <div><span class="k">公司</span><span class="v">旅來網／Orix，成田國際空港店</span></div>
+        <div><span class="k">車型</span><span class="v">WS 七人座（Freed 同級，不保證車款），禁煙、兩驅、雪胎</span></div>
+        <div><span class="k">保險</span><span class="v">含 CDW 與安心パック（NOC 全險）</span></div>
+        <div><span class="k">ETC</span><span class="v">有車機，沒有 ETC 卡。取車時問能不能租；不行就走「一般」車道付現金</span></div>
+        <div><span class="k">取車</span><span class="v">2 月 6 日 12:00。在 T2 一樓入境大廳 Orix 櫃檯報到，再搭接駁車</span></div>
+        <div><span class="k">還車</span><span class="v">同一家店，預約 2 月 11 日 11:00。建議 10:00–10:30 還到，約 11:30 回到 T2</span></div>
+        <div><span class="k">費用</span><span class="v">現場付款 ¥73,850（約 NT$15,400），現金或信用卡</span></div>
+        <div><span class="k">取消</span><span class="v">1 月 30 日以前免費；6–3 天前 20%，2–1 天前 30%，當天 50%，上限 ¥13,200</span></div>
+        <div><span class="k">駕駛</span><span class="v">只有一位駕駛。取車帶護照、台灣駕照、日文譯本和確認信</span></div>
+      </div>
+      <div class="actions">
+        <a class="map" href="https://www.google.com/maps/search/?api=1&query=%E3%82%AA%E3%83%AA%E3%83%83%E3%82%AF%E3%82%B9%E3%83%AC%E3%83%B3%E3%82%BF%E3%82%AB%E3%83%BC+%E6%88%90%E7%94%B0%E5%9B%BD%E9%9A%9B%E7%A9%BA%E6%B8%AF%E5%BA%97">成田空港店地圖</a>
+      </div>
+
+      <h2>還要訂的位子</h2>
+      <div class="card">
+        <h3>鰻世櫻 · 2/7 11:00</h3>
+        <p class="note">8 席，一定要先用 TableCheck 訂。</p>
+        <div class="flags"><span class="flag book">一定要訂</span></div>
+        <div class="actions"><a class="link" href="https://www.tablecheck.com/ja/shops/unagi-yosakura/reserve">TableCheck 訂位</a></div>
+      </div>
+      <div class="card">
+        <h3>壽海 JUKAI · 2/7 18:00</h3>
+        <p class="note">週一公休，所以排週日。套餐要提前一天預約。</p>
+        <div class="flags"><span class="flag book">一定要訂</span></div>
+        <div class="actions"><a class="tel" href="tel:+81-555-23-6767">打電話 0555-23-6767</a></div>
+      </div>
+      <div class="card">
+        <h3>焼肉ひまわり亭 · 2/6 18:15</h3>
+        <p class="note">建議先訂。線上預約受理到當天 10:00。只收現金。</p>
+        <div class="flags"><span class="flag book">建議訂位</span><span class="flag cash">只收現金</span></div>
+        <div class="actions"><a class="link" href="https://yoyaku.toreta.in/himawaritei">Toreta 訂位</a></div>
+      </div>
+      <div class="card">
+        <h3>富久松 · 2/8 18:30</h3>
+        <p class="note">週日公休，建議先訂。只收現金。開車的人不能喝酒。</p>
+        <div class="flags"><span class="flag book">建議訂位</span><span class="flag cash">只收現金</span></div>
+        <div class="actions">
+          <a class="link" href="https://www.hotpepper.jp/strJ001101556/">Hot Pepper 訂位</a>
+          <a class="tel" href="tel:+81-555-24-3223">打電話 0555-24-3223</a>
+        </div>
+      </div>
+      <div class="card">
+        <h3>丸天 · 2/8 午餐</h3>
+        <p class="note">不能訂位，不定休。2 月 7 日先打電話，確認隔天有沒有開。</p>
+        <div class="flags"><span class="flag cash">只收現金</span></div>
+        <div class="actions"><a class="tel" href="tel:+81-555-84-2109">打電話 0555-84-2109</a></div>
+      </div>
+      <div class="list"><p>Paper Moon、ほうとう不動與小作都不能訂位。</p></div>
+
+      <h2>只收現金</h2>
+      <div class="list">
+        <ul>
+          <li>焼肉ひまわり亭、丸天、富久松</li>
+          <li>ほうとう不動（站前店、東恋路店）</li>
+          <li>部分停車場；沒有 ETC 卡時，高速公路走一般車道付現金</li>
+          <li>九頭龍の森若前往，官網寫只收現金</li>
+          <li>小作可付現金或刷卡，不可 QR，不是只收現金</li>
+        </ul>
+        <p>建議多帶一些日圓現金。</p>
+      </div>
+
+      <h2>雨雪備案</h2>
+      <div class="list">
+        <ul>
+          <li>富士山被雲遮住時，2/7 與 2/8 可對調；晴天看景，陰天先排室內與咖啡廳。</li>
+          <li>雪大或風大時，纜車、繩索纜車與海賊船可能停駛；箱根可改留在御殿場。</li>
+          <li>2027/1/12–2/26，桃源台–姥子–大涌谷段改開代行巴士；早雲山–大涌谷仍正常行駛。</li>
+        </ul>
+      </div>
+      <div class="actions">
+        <a class="link" href="https://www.jartic.or.jp/">JARTIC 路況</a>
+        <a class="link" href="https://www.c-nexco.co.jp/">NEXCO 中日本</a>
+        <a class="link" href="https://www.hakonenavi.jp/hakone-ropeway/">箱根繩索纜車</a>
+        <a class="link" href="https://www.town.hakone.kanagawa.jp/www/contents/1100000001648/index.html">箱根町交通規制</a>
+      </div>
+
+      <h2>預算</h2>
+      <div class="kv">
+        <div><span class="k">總額</span><span class="v">NT$70,000，不含機票與住宿</span></div>
+        <div><span class="k">租車</span><span class="v">¥73,850，約 NT$15,400（匯率約 0.208，實付以現場日圓為準）</span></div>
+        <div><span class="k">剩餘</span><span class="v">約 NT$54,600，用於餐飲、油錢、過路費、門票與購物。其他細項未查證，這裡不估。</span></div>
+      </div>
+
+      <h2>出發清單</h2>
+      <p class="lede">勾選會保存在這支手機裡，不會傳到別人那裡。</p>
+      <div class="check" id="checklist"></div>
+    </section>
+
+    <section class="panel" id="panel-d206" role="tabpanel" aria-labelledby="tab-d206">
+      <p class="lede">抵達河口湖。成田→河口湖約 2.5–3 小時，週六下午可能更久。住宿 MeguFuji，15:00 後入住。</p>
+
+      <article class="card">
+        <div class="time">06:35</div>
+        <h3>虎航 IT200 從桃園起飛</h3>
+      </article>
+      <article class="card">
+        <div class="time">10:35</div>
+        <h3>抵達成田 T2</h3>
+        <div class="actions"><a class="map" href="https://www.google.com/maps/search/?api=1&query=%E6%88%90%E7%94%B0%E7%A9%BA%E6%B8%AF+%E7%AC%AC2%E6%97%85%E5%AE%A2%E3%82%BF%E3%83%BC%E3%83%9F%E3%83%8A%E3%83%AB">航廈地圖</a></div>
+      </article>
+      <article class="card">
+        <div class="time">12:00</div>
+        <h3>T2 一樓入境大廳 Orix 櫃檯報到，搭接駁車取車</h3>
+        <p class="note">帶護照、台灣駕照、日文譯本和確認信。</p>
+        <div class="actions"><a class="map" href="https://www.google.com/maps/search/?api=1&query=%E3%82%AA%E3%83%AA%E3%83%83%E3%82%AF%E3%82%B9%E3%83%AC%E3%83%B3%E3%82%BF%E3%82%AB%E3%83%BC+%E6%88%90%E7%94%B0%E5%9B%BD%E9%9A%9B%E7%A9%BA%E6%B8%AF%E5%BA%97">租車店地圖</a></div>
+      </article>
+      <article class="card">
+        <div class="time">12:15</div>
+        <h3>開車前往河口湖</h3>
+        <p class="note">中央道休息站吃簡單午餐。</p>
+      </article>
+      <article class="card">
+        <div class="time">15:15</div>
+        <h3>抵達 MeguFuji 辦理入住</h3>
+        <p class="note">若塞車可能晚一點，可把站前伴手禮縮小或取消。</p>
+        <div class="actions"><a class="map" href="https://www.google.com/maps/search/?api=1&query=MeguFuji">飯店地圖</a></div>
+      </article>
+      <article class="card">
+        <div class="time">16:30</div>
+        <h3>產屋ヶ崎或河口湖大橋看湖景與夕陽</h3>
+        <p class="note">冬天日落約 17:20。</p>
+        <div class="actions">
+          <a class="map" href="https://www.google.com/maps/search/?api=1&query=%E7%94%A3%E5%B1%8B%E3%83%B6%E5%B4%8E+%E6%B2%B3%E5%8F%A3%E6%B9%96">產屋ヶ崎</a>
+          <a class="map" href="https://www.google.com/maps/search/?api=1&query=%E6%B2%B3%E5%8F%A3%E6%B9%96%E5%A4%A7%E6%A9%8B">河口湖大橋</a>
+        </div>
+      </article>
+      <article class="card">
+        <div class="time">17:20</div>
+        <h3>ふじさんプラザ與 FUJISAN SHOKUPAN</h3>
+        <p class="note">兩家都約 18:00 關門，只能排在這段。吐司店週四公休，賣完就收。最好 17:30 前到プラザ。</p>
+        <div class="flags"><span class="flag close">約 18:00 關門</span></div>
+        <div class="actions">
+          <a class="map" href="https://www.google.com/maps/search/?api=1&query=%E3%81%B5%E3%81%98%E3%81%95%E3%82%93%E3%83%97%E3%83%A9%E3%82%B6+%E6%B2%B3%E5%8F%A3%E6%B9%96">ふじさんプラザ</a>
+          <a class="map" href="https://www.google.com/maps/search/?api=1&query=FUJISAN+SHOKUPAN+%E6%B2%B3%E5%8F%A3%E6%B9%96">吐司店</a>
+        </div>
+      </article>
+      <article class="card">
+        <div class="time">18:15</div>
+        <h3>晚餐：焼肉ひまわり亭</h3>
+        <p class="note">17:00–23:00，週二公休。建議先訂。備案：ほうとう不動 河口湖站前店（11:00–19:00，沒有停車場，16:00 後先打電話）。</p>
+        <div class="flags"><span class="flag cash">只收現金</span><span class="flag book">建議訂位</span></div>
+        <div class="actions">
+          <a class="map" href="https://www.google.com/maps/search/?api=1&query=%E7%84%BC%E8%82%89%E3%81%B2%E3%81%BE%E3%82%8F%E3%82%8A%E4%BA%AD+%E6%B2%B3%E5%8F%A3%E6%B9%96">燒肉店地圖</a>
+          <a class="link" href="https://yoyaku.toreta.in/himawaritei">線上訂位</a>
+          <a class="map" href="https://www.google.com/maps/search/?api=1&query=%E3%81%BB%E3%81%86%E3%81%A8%E3%81%86%E4%B8%8D%E5%8B%95+%E6%B2%B3%E5%8F%A3%E6%B9%96%E9%A7%85%E5%89%8D%E5%BA%97">站前店備案</a>
+        </div>
+      </article>
+      <article class="card">
+        <div class="time">19:45</div>
+        <h3>Ogino 河口湖店採買早餐與零食</h3>
+        <p class="note">食品館 9:00–21:00。若要藥妝或更晚採買，可改去 Forest Mall。</p>
+        <div class="flags"><span class="flag close">Ogino 21:00 關門</span></div>
+        <div class="actions">
+          <a class="map" href="https://www.google.com/maps/search/?api=1&query=Ogino+%E6%B2%B3%E5%8F%A3%E6%B9%96%E5%BA%97">Ogino 地圖</a>
+          <a class="map" href="https://www.google.com/maps/search/?api=1&query=%E3%83%95%E3%82%A9%E3%83%AC%E3%82%B9%E3%83%88%E3%83%A2%E3%83%BC%E3%83%AB%E5%AF%8C%E5%A3%AB%E6%B2%B3%E5%8F%A3%E6%B9%96">Forest Mall</a>
+        </div>
+      </article>
+    </section>
+
+    <section class="panel" id="panel-d207" role="tabpanel" aria-labelledby="tab-d207">
+      <p class="lede">富士吉田。白天以走路加電車為主，車先停富士山站。</p>
+
+      <article class="card">
+        <div class="time">05:50</div>
+        <h3>加碼：新倉山淺間公園看日出</h3>
+        <p class="note">日出約 06:35。山下有停車場，階梯冬天可能結冰。想睡晚一點就從 08:00 開始。</p>
+        <div class="flags"><span class="flag extra">加碼自選</span></div>
+        <div class="actions"><a class="map" href="https://www.google.com/maps/search/?api=1&query=%E6%96%B0%E5%80%89%E5%B1%B1%E6%B5%85%E9%96%93%E5%85%AC%E5%9C%92">新倉山地圖</a></div>
+      </article>
+      <article class="card">
+        <div class="time">08:00</div>
+        <h3>日川時計店</h3>
+        <p class="note">加碼可順路逛本町二丁目。馬路中間不要停留，站在人行道拍照。</p>
+        <div class="actions">
+          <a class="map" href="https://www.google.com/maps/search/?api=1&query=%E6%97%A5%E5%B7%9D%E6%99%82%E8%A8%88%E5%BA%97">時計店地圖</a>
+          <a class="map" href="https://www.google.com/maps/search/?api=1&query=%E6%9C%AC%E7%94%BA%E4%BA%8C%E4%B8%81%E7%9B%AE+%E5%AF%8C%E5%A3%AB%E5%90%89%E7%94%B0">本町二丁目</a>
+        </div>
+      </article>
+      <article class="card">
+        <div class="time">09:00</div>
+        <h3>車停富士山站，走路去金鳥居</h3>
+        <div class="actions">
+          <a class="map" href="https://www.google.com/maps/search/?api=1&query=%E5%AF%8C%E5%A3%AB%E5%B1%B1%E9%A7%85">富士山站</a>
+          <a class="map" href="https://www.google.com/maps/search/?api=1&query=%E9%87%91%E9%B3%A5%E5%B1%85+%E5%AF%8C%E5%A3%AB%E5%90%89%E7%94%B0">金鳥居</a>
+        </div>
+      </article>
+      <article class="card">
+        <div class="time">10:00</div>
+        <h3>富士急電車：富士山站 → 下吉田站</h3>
+        <p class="note">約 2 站、約 5 分鐘，再散步西裏與富士吉田市區。</p>
+        <div class="actions"><a class="map" href="https://www.google.com/maps/search/?api=1&query=%E4%B8%8B%E5%90%89%E7%94%B0%E9%A7%85">下吉田站</a></div>
+      </article>
+      <article class="card">
+        <div class="time">11:00</div>
+        <h3>午餐：日本鰻世櫻</h3>
+        <p class="note">10:30–15:30，8 席，一定要先用 TableCheck 訂。之後搭電車回站取車。</p>
+        <div class="flags"><span class="flag book">一定要訂</span><span class="flag close">15:30 結束</span></div>
+        <div class="actions">
+          <a class="map" href="https://www.google.com/maps/search/?api=1&query=%E6%97%A5%E6%9C%AC%E9%B0%BB%E4%B8%96%E6%A1%9C+%E5%AF%8C%E5%A3%AB%E5%B1%B1%E5%BA%97">鰻世櫻地圖</a>
+          <a class="link" href="https://www.tablecheck.com/ja/shops/unagi-yosakura/reserve">TableCheck</a>
+        </div>
+      </article>
+      <article class="card">
+        <div class="time">13:00</div>
+        <h3>回飯店休息</h3>
+        <div class="actions"><a class="map" href="https://www.google.com/maps/search/?api=1&query=MeguFuji">MeguFuji</a></div>
+      </article>
+      <article class="card">
+        <div class="time">14:45</div>
+        <h3>加碼：河口湖富士山全景纜車</h3>
+        <p class="note">冬季上行末班 16:20、下行末班 16:40，風大時停駛。</p>
+        <div class="flags"><span class="flag extra">加碼自選</span><span class="flag close">上行末班 16:20</span></div>
+        <div class="actions"><a class="map" href="https://www.google.com/maps/search/?api=1&query=%E6%B2%B3%E5%8F%A3%E6%B9%96%E5%AF%8C%E5%A3%AB%E5%B1%B1%E3%83%91%E3%83%8E%E3%83%A9%E3%83%9E%E3%83%AD%E3%83%BC%E3%83%97%E3%82%A6%E3%82%A7%E3%82%A4">纜車地圖</a></div>
+      </article>
+      <article class="card">
+        <div class="time">16:15</div>
+        <h3>石ころ館</h3>
+        <p class="note">冬季 9:30–17:00，沒有專用停車場。17:00 關門，只能排在傍晚。</p>
+        <div class="flags"><span class="flag close">17:00 關門</span></div>
+        <div class="actions"><a class="map" href="https://www.google.com/maps/search/?api=1&query=%E7%9F%B3%E3%81%93%E3%82%8D%E9%A4%A8+%E6%B2%B3%E5%8F%A3%E6%B9%96">石ころ館地圖</a></div>
+      </article>
+      <article class="card">
+        <div class="time">18:00</div>
+        <h3>晚餐：壽海 JUKAI</h3>
+        <p class="note">週一公休，所以排今天。套餐要前一天預約。</p>
+        <div class="flags"><span class="flag book">一定要訂</span></div>
+        <div class="actions">
+          <a class="map" href="https://www.google.com/maps/search/?api=1&query=JUKAI+%E5%AF%8C%E5%A3%AB%E5%90%89%E7%94%B0">JUKAI 地圖</a>
+          <a class="tel" href="tel:+81-555-23-6767">打電話 0555-23-6767</a>
+        </div>
+      </article>
+      <article class="card">
+        <div class="time">20:00</div>
+        <h3>Forest Mall 補貨</h3>
+        <p class="note">MaxValu 7:00–23:30；サンドラッグ 9:00–22:00；百元店目前是大創（10:00–20:00），不是 Seria。</p>
+        <div class="flags"><span class="flag close">MaxValu 開到 23:30</span></div>
+        <div class="actions">
+          <a class="map" href="https://www.google.com/maps/search/?api=1&query=%E3%83%95%E3%82%A9%E3%83%AC%E3%82%B9%E3%83%88%E3%83%A2%E3%83%BC%E3%83%AB%E5%AF%8C%E5%A3%AB%E6%B2%B3%E5%8F%A3%E6%B9%96">Forest Mall 地圖</a>
+          <a class="tel" href="tel:+81-555-72-3770">MaxValu 0555-72-3770</a>
+        </div>
+      </article>
+    </section>
+
+    <section class="panel" id="panel-d208" role="tabpanel" aria-labelledby="tab-d208">
+      <p class="lede">北岸、忍野與山中湖。Lawson 打卡排早上；若陰天，改到 2 月 9 日退房前再拍。</p>
+
+      <article class="card">
+        <div class="time">08:15</div>
+        <h3>ローソン河口湖駅前店拍富士山</h3>
+        <p class="note">走斑馬線，不要站車道。</p>
+        <div class="actions"><a class="map" href="https://www.google.com/maps/search/?api=1&query=%E3%83%AD%E3%83%BC%E3%82%BD%E3%83%B3%E6%B2%B3%E5%8F%A3%E6%B9%96%E9%A7%85%E5%89%8D%E5%BA%97">Lawson 地圖</a></div>
+      </article>
+      <article class="card">
+        <div class="time">09:00</div>
+        <h3>大石公園、河口湖自然生活館</h3>
+        <p class="note">冬天賣店 9:00–17:15，有免費停車場。</p>
+        <div class="actions">
+          <a class="map" href="https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E7%9F%B3%E5%85%AC%E5%9C%92+%E6%B2%B3%E5%8F%A3%E6%B9%96">大石公園</a>
+          <a class="map" href="https://www.google.com/maps/search/?api=1&query=%E6%B2%B3%E5%8F%A3%E6%B9%96%E8%87%AA%E7%84%B6%E7%94%9F%E6%B4%BB%E9%A4%A8">自然生活館</a>
+        </div>
+      </article>
+      <article class="card">
+        <div class="time">09:45</div>
+        <h3>LAKE BAKE</h3>
+        <p class="note">走路就到。10:00–17:00，週三和每月第 2、4 個週四公休。內用咖啡區可能停業，以外帶為主。</p>
+        <div class="flags"><span class="flag close">17:00 關門</span></div>
+        <div class="actions"><a class="map" href="https://www.google.com/maps/search/?api=1&query=LAKE+BAKE+%E6%B2%B3%E5%8F%A3%E6%B9%96">LAKE BAKE 地圖</a></div>
+      </article>
+      <article class="card">
+        <div class="time">10:30</div>
+        <h3>開車去忍野</h3>
+        <p class="note">約 25 分鐘。</p>
+      </article>
+      <article class="card">
+        <div class="time">11:00</div>
+        <h3>午餐：丸天</h3>
+        <p class="note">11:00–14:30，不定休，不能訂位。前一天打 0555-84-2109 確認有沒有開。</p>
+        <div class="flags"><span class="flag cash">只收現金</span><span class="flag close">14:30 結束</span></div>
+        <div class="actions">
+          <a class="map" href="https://www.google.com/maps/search/?api=1&query=%E4%B8%B8%E5%A4%A9+%E5%BF%8D%E8%8D%89">丸天地圖</a>
+          <a class="tel" href="tel:+81-555-84-2109">打電話 0555-84-2109</a>
+        </div>
+      </article>
+      <article class="card">
+        <div class="time">12:00</div>
+        <h3>忍野八海、忍草淺間神社</h3>
+        <p class="note">走路就到。</p>
+        <div class="actions">
+          <a class="map" href="https://www.google.com/maps/search/?api=1&query=%E5%BF%8D%E9%87%8E%E5%85%AB%E6%B5%B7">忍野八海</a>
+          <a class="map" href="https://www.google.com/maps/search/?api=1&query=%E5%BF%8D%E8%8D%89%E6%B5%85%E9%96%93%E7%A5%9E%E7%A4%BE">忍草淺間神社</a>
+        </div>
+      </article>
+      <article class="card">
+        <div class="time">13:45</div>
+        <h3>開到山中湖</h3>
+        <p class="note">約 15 分鐘。</p>
+      </article>
+      <article class="card">
+        <div class="time">14:30</div>
+        <h3>Paper Moon</h3>
+        <p class="note">11:00–18:00，全年無休，不能訂位，10 歲以下不能進。</p>
+        <div class="flags"><span class="flag close">18:00 關門</span></div>
+        <div class="actions"><a class="map" href="https://www.google.com/maps/search/?api=1&query=Paper+Moon+%E5%B1%B1%E4%B8%AD%E6%B9%96">Paper Moon 地圖</a></div>
+      </article>
+      <article class="card">
+        <div class="time">16:30</div>
+        <h3>加碼：山中湖畔看夕陽</h3>
+        <p class="note">約 17:30 回飯店。</p>
+        <div class="flags"><span class="flag extra">加碼自選</span></div>
+        <div class="actions"><a class="map" href="https://www.google.com/maps/search/?api=1&query=%E5%B1%B1%E4%B8%AD%E6%B9%96">山中湖地圖</a></div>
+      </article>
+      <article class="card">
+        <div class="time">18:30</div>
+        <h3>晚餐：富久松</h3>
+        <p class="note">17:20–23:00，週日公休。建議先訂。開車的人不能喝酒。</p>
+        <div class="flags"><span class="flag cash">只收現金</span><span class="flag book">建議訂位</span></div>
+        <div class="actions">
+          <a class="map" href="https://www.google.com/maps/search/?api=1&query=%E7%82%89%E3%81%B0%E3%81%9F%E7%84%BC+%E5%AF%8C%E4%B9%85%E6%9D%BE">富久松地圖</a>
+          <a class="link" href="https://www.hotpepper.jp/strJ001101556/">Hot Pepper</a>
+          <a class="tel" href="tel:+81-555-24-3223">打電話 0555-24-3223</a>
+        </div>
+      </article>
+      <article class="card">
+        <div class="time">20:30</div>
+        <h3>Forest Mall 或 Ogino 補貨</h3>
+        <p class="note">Ogino 開到 21:00。</p>
+        <div class="actions">
+          <a class="map" href="https://www.google.com/maps/search/?api=1&query=%E3%83%95%E3%82%A9%E3%83%AC%E3%82%B9%E3%83%88%E3%83%A2%E3%83%BC%E3%83%AB%E5%AF%8C%E5%A3%AB%E6%B2%B3%E5%8F%A3%E6%B9%96">Forest Mall</a>
+          <a class="map" href="https://www.google.com/maps/search/?api=1&query=Ogino+%E6%B2%B3%E5%8F%A3%E6%B9%96%E5%BA%97">Ogino</a>
+        </div>
+      </article>
+    </section>
+
+    <section class="panel" id="panel-d209" role="tabpanel" aria-labelledby="tab-d209">
+      <p class="lede">環湖約 40 分鐘後前往御殿場，入住 HOTEL CLAD。三家餺飥選一家當正餐即可：東恋路店為主，小作當替代。</p>
+
+      <article class="card">
+        <div class="time">早上</div>
+        <h3>若昨天沒拍到 Lawson，退房前先去拍</h3>
+        <div class="actions"><a class="map" href="https://www.google.com/maps/search/?api=1&query=%E3%83%AD%E3%83%BC%E3%82%BD%E3%83%B3%E6%B2%B3%E5%8F%A3%E6%B9%96%E9%A7%85%E5%89%8D%E5%BA%97">Lawson 地圖</a></div>
+      </article>
+      <article class="card">
+        <div class="time">10:00</div>
+        <h3>MeguFuji 退房，開車環河口湖一圈</h3>
+        <p class="note">約 40 分鐘，順時針，大橋與北岸可停拍照。</p>
+        <div class="actions"><a class="map" href="https://www.google.com/maps/search/?api=1&query=%E6%B2%B3%E5%8F%A3%E6%B9%96">河口湖地圖</a></div>
+      </article>
+      <article class="card">
+        <div class="time">11:15</div>
+        <h3>午餐：ほうとう不動 東恋路店</h3>
+        <p class="note">11:00–19:00 或 20:00，約 100 個車位，雲朵建築，不能訂位。客滿可改去小作河口湖店（11:00–20:00，L.O. 19:30，可刷卡）。</p>
+        <div class="flags"><span class="flag cash">東恋路店只收現金</span></div>
+        <div class="actions">
+          <a class="map" href="https://www.google.com/maps/search/?api=1&query=%E3%81%BB%E3%81%86%E3%81%A8%E3%81%86%E4%B8%8D%E5%8B%95+%E6%9D%B1%E6%81%8B%E8%B7%AF%E5%BA%97">東恋路店</a>
+          <a class="map" href="https://www.google.com/maps/search/?api=1&query=%E5%B0%8F%E4%BD%9C+%E6%B2%B3%E5%8F%A3%E6%B9%96%E5%BA%97">小作河口湖店</a>
+          <a class="tel" href="tel:+81-555-72-1181">小作 0555-72-1181</a>
+        </div>
+      </article>
+      <article class="card">
+        <div class="time">12:30</div>
+        <h3>加碼：白糸之瀑</h3>
+        <p class="note">走國道 139，約 50 分鐘。時間不夠就直接開往御殿場。</p>
+        <div class="flags"><span class="flag extra">加碼自選</span></div>
+        <div class="actions"><a class="map" href="https://www.google.com/maps/search/?api=1&query=%E7%99%BD%E7%B3%B8%E3%81%AE%E6%BB%9D+%E5%AF%8C%E5%A3%AB%E5%AE%AE">白糸之瀑</a></div>
+      </article>
+      <article class="card">
+        <div class="time">15:00</div>
+        <h3>HOTEL CLAD 入住、泡溫泉</h3>
+        <div class="actions"><a class="map" href="https://www.google.com/maps/search/?api=1&query=HOTEL+CLAD+%E5%BE%A1%E6%AE%BF%E5%A0%B4">飯店地圖</a></div>
+      </article>
+      <article class="card">
+        <div class="time">17:30</div>
+        <h3>御殿場 Outlet</h3>
+        <p class="note">v4 資料營業到 20:00，餐廳區有的更晚。晚餐可在 Outlet 裡吃。</p>
+        <div class="flags"><span class="flag close">約 20:00 關門</span><span class="flag warn">時間沿用 2026 年資料</span></div>
+        <div class="actions"><a class="map" href="https://www.google.com/maps/search/?api=1&query=%E5%BE%A1%E6%AE%BF%E5%A0%B4%E3%83%97%E3%83%AC%E3%83%9F%E3%82%A2%E3%83%A0%E3%83%BB%E3%82%A2%E3%82%A6%E3%83%88%E3%83%AC%E3%83%83%E3%83%88">Outlet 地圖</a></div>
+      </article>
+      <article class="card">
+        <div class="time">20:00</div>
+        <h3>御殿場超市採買</h3>
+        <p class="note">最從容是 MaxValu 萩原店（24 小時）或 Aoki（10:00–22:00）。ESPOT 開到 20:30，要去就稍早離開 Outlet。</p>
+        <div class="actions">
+          <a class="map" href="https://www.google.com/maps/search/?api=1&query=%E3%83%9E%E3%83%83%E3%82%AF%E3%82%B9%E3%83%90%E3%83%AA%E3%83%A5%E5%BE%A1%E6%AE%BF%E5%A0%B4%E8%90%A9%E5%8E%9F%E5%BA%97">萩原店</a>
+          <a class="tel" href="tel:+81-550-88-1050">萩原 0550-88-1050</a>
+          <a class="map" href="https://www.google.com/maps/search/?api=1&query=%E3%83%95%E3%83%BC%E3%83%89%E3%82%B9%E3%83%88%E3%82%A2%E3%81%82%E3%81%8A%E3%81%8D+%E5%BE%A1%E6%AE%BF%E5%A0%B4%E5%BA%97">Aoki</a>
+          <a class="tel" href="tel:+81-120-169-346">Aoki 0120-169-346</a>
+          <a class="map" href="https://www.google.com/maps/search/?api=1&query=%E3%82%A8%E3%82%B9%E3%83%9D%E3%83%83%E3%83%88+%E5%BE%A1%E6%AE%BF%E5%A0%B4%E5%BA%97">ESPOT</a>
+          <a class="tel" href="tel:+81-550-83-6560">ESPOT 0550-83-6560</a>
+        </div>
+      </article>
+    </section>
+
+    <section class="panel" id="panel-d210" role="tabpanel" aria-labelledby="tab-d210">
+      <p class="lede">御殿場→箱根湯本，乙女峠或長尾峠約 40–60 分鐘。結冰則改走小田原方向，或整天留在御殿場。車停湯本，從登山電車方向進大涌谷。</p>
+      <div class="callout">
+        <strong>繩索纜車施工</strong>
+        2027 年 1 月 12 日至 2 月 26 日，桃源台–姥子–大涌谷段停駛，改開代行巴士。早雲山–大涌谷仍正常行駛。2 月繩索纜車 9:00–17:00。
+      </div>
+
+      <article class="card">
+        <div class="time">08:00</div>
+        <h3>從御殿場出發前往箱根湯本</h3>
+        <p class="note">出發前看 JARTIC、NEXCO 中日本與箱根町交通規制。</p>
+        <div class="actions">
+          <a class="link" href="https://www.jartic.or.jp/">JARTIC</a>
+          <a class="link" href="https://www.c-nexco.co.jp/">NEXCO 中日本</a>
+          <a class="link" href="https://www.town.hakone.kanagawa.jp/www/contents/1100000001648/index.html">箱根町規制</a>
+        </div>
+      </article>
+      <article class="card">
+        <div class="time">09:00</div>
+        <h3>車停湯本，搭登山電車前往大涌谷</h3>
+        <p class="note">登山電車到強羅，轉纜車到早雲山，再搭繩索纜車到大涌谷。湯本車站附近有付費停車場，費率與空位出發前再查。</p>
+        <div class="flags"><span class="flag warn">停車場費率未查證</span></div>
+        <div class="actions">
+          <a class="map" href="https://www.google.com/maps/search/?api=1&query=%E7%AE%B1%E6%A0%B9%E6%B9%AF%E6%9C%AC%E9%A7%85">箱根湯本駅</a>
+          <a class="link" href="https://www.hakonenavi.jp/hakone-ropeway/">箱根ナビ運行</a>
+        </div>
+      </article>
+      <article class="card">
+        <div class="time">11:00</div>
+        <h3>大涌谷園地、黑玉子當午餐</h3>
+        <p class="note">當天先看箱根ナビ的火山氣體與運行資訊；風大或氣體濃度高可能停駛。</p>
+        <div class="actions"><a class="map" href="https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E6%B6%8C%E8%B0%B7">大涌谷地圖</a></div>
+      </article>
+      <article class="card">
+        <div class="time">13:00</div>
+        <h3>加碼：代行巴士到桃源台，再轉海賊船、神社、成川美術館</h3>
+        <p class="note">時間還夠可去九頭龍の森（官網目前寫 9:00–17:00、無休，季節可能調整，只收現金）。時間不夠就從大涌谷原路回湯本取車，不要趕夜路山道。</p>
+        <div class="flags"><span class="flag extra">加碼自選</span><span class="flag cash">九頭龍の森只收現金</span></div>
+        <div class="actions">
+          <a class="map" href="https://www.google.com/maps/search/?api=1&query=%E6%A1%83%E6%BA%90%E5%8F%B0+%E7%AE%B1%E6%A0%B9">桃源台</a>
+          <a class="map" href="https://www.google.com/maps/search/?api=1&query=%E7%AE%B1%E6%A0%B9%E7%A5%9E%E7%A4%BE">箱根神社</a>
+          <a class="map" href="https://www.google.com/maps/search/?api=1&query=%E6%88%90%E5%B7%9D%E7%BE%8E%E8%A1%93%E9%A4%A8">成川美術館</a>
+          <a class="map" href="https://www.google.com/maps/search/?api=1&query=%E7%AE%B1%E6%A0%B9%E4%B9%9D%E9%A0%AD%E9%BE%8D%E3%81%AE%E6%A3%AE">九頭龍の森</a>
+        </div>
+      </article>
+      <article class="card">
+        <div class="time">15:30</div>
+        <h3>開回御殿場，泡溫泉</h3>
+        <div class="actions"><a class="map" href="https://www.google.com/maps/search/?api=1&query=HOTEL+CLAD+%E5%BE%A1%E6%AE%BF%E5%A0%B4">HOTEL CLAD</a></div>
+      </article>
+      <article class="card">
+        <div class="time">17:30</div>
+        <h3>御殿場 Outlet 第二晚</h3>
+        <p class="note">之後再去萩原店或 Aoki 補貨。</p>
+        <div class="actions">
+          <a class="map" href="https://www.google.com/maps/search/?api=1&query=%E5%BE%A1%E6%AE%BF%E5%A0%B4%E3%83%97%E3%83%AC%E3%83%9F%E3%82%A2%E3%83%A0%E3%83%BB%E3%82%A2%E3%82%A6%E3%83%88%E3%83%AC%E3%83%83%E3%83%88">Outlet</a>
+          <a class="map" href="https://www.google.com/maps/search/?api=1&query=%E3%83%9E%E3%83%83%E3%82%AF%E3%82%B9%E3%83%90%E3%83%AA%E3%83%A5%E5%BE%A1%E6%AE%BF%E5%A0%B4%E8%90%A9%E5%8E%9F%E5%BA%97">萩原店</a>
+        </div>
+      </article>
+    </section>
+
+    <section class="panel" id="panel-d211" role="tabpanel" aria-labelledby="tab-d211">
+      <p class="lede">建國紀念日，往東京方向容易塞車。飯店 10:00 退房，請前一晚先結帳。</p>
+
+      <article class="card">
+        <div class="time">07:00</div>
+        <h3>從御殿場出發</h3>
+        <div class="actions"><a class="map" href="https://www.google.com/maps/search/?api=1&query=HOTEL+CLAD+%E5%BE%A1%E6%AE%BF%E5%A0%B4">飯店地圖</a></div>
+      </article>
+      <article class="card">
+        <div class="time">途中</div>
+        <h3>在成田附近加滿油</h3>
+        <p class="note">留收據。</p>
+      </article>
+      <article class="card">
+        <div class="time">10:00–10:30</div>
+        <h3>還到成田國際空港店</h3>
+        <p class="note">預約還車時間是 11:00。</p>
+        <div class="actions"><a class="map" href="https://www.google.com/maps/search/?api=1&query=%E3%82%AA%E3%83%AA%E3%83%83%E3%82%AF%E3%82%B9%E3%83%AC%E3%83%B3%E3%82%BF%E3%82%AB%E3%83%BC+%E6%88%90%E7%94%B0%E5%9B%BD%E9%9A%9B%E7%A9%BA%E6%B8%AF%E5%BA%97">還車店地圖</a></div>
+      </article>
+      <article class="card">
+        <div class="time">11:30</div>
+        <h3>回到成田 T2</h3>
+        <div class="actions"><a class="map" href="https://www.google.com/maps/search/?api=1&query=%E6%88%90%E7%94%B0%E7%A9%BA%E6%B8%AF+%E7%AC%AC2%E6%97%85%E5%AE%A2%E3%82%BF%E3%83%BC%E3%83%9F%E3%83%8A%E3%83%AB">T2 地圖</a></div>
+      </article>
+      <article class="card">
+        <div class="time">13:45</div>
+        <h3>星宇 JX801 起飛</h3>
+        <p class="note">16:50 抵桃園。</p>
+      </article>
+    </section>
+
+    <p class="foot">營業時間多沿用 2026 年資料，出發前請再確認。時間與路況可能會變。</p>
+  </main>
+
+  <script>
+    (function () {
+      var DAYS = { "2027-02-06": "d206", "2027-02-07": "d207", "2027-02-08": "d208", "2027-02-09": "d209", "2027-02-10": "d210", "2027-02-11": "d211" };
+      var VALID = { overview: 1, d206: 1, d207: 1, d208: 1, d209: 1, d210: 1, d211: 1 };
+      var LS = "fuji-trip-2027-checklist";
+
+      function todayTab() {
+        var parts = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Tokyo", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+        return DAYS[parts] || "overview";
+      }
+
+      function show(tab) {
+        if (!VALID[tab]) tab = "overview";
+        document.querySelectorAll(".panel").forEach(function (p) {
+          var on = p.id === "panel-" + tab;
+          p.classList.toggle("active", on);
+        });
+        document.querySelectorAll("nav.tabs button").forEach(function (b) {
+          var on = b.getAttribute("data-tab") === tab;
+          b.setAttribute("aria-selected", on ? "true" : "false");
+          if (on) b.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" });
+        });
+        if (location.hash.replace("#", "") !== tab) {
+          history.replaceState(null, "", "#" + tab);
+        }
+        window.scrollTo(0, 0);
+      }
+
+      function initialTab() {
+        var hash = location.hash.replace("#", "");
+        if (VALID[hash]) return hash;
+        return todayTab();
+      }
+
+      document.querySelectorAll("nav.tabs button").forEach(function (b) {
+        b.addEventListener("click", function () { show(b.getAttribute("data-tab")); });
+      });
+      window.addEventListener("hashchange", function () {
+        var hash = location.hash.replace("#", "");
+        if (VALID[hash]) show(hash);
+      });
+
+      var items = [
+        "護照已收好",
+        "台灣駕照已收好",
+        "日文駕照譯本已收好",
+        "租車確認信（紙本或手機畫面）",
+        "發熱衣、手套、防滑鞋",
+        "日圓現金已準備",
+        "鰻世櫻已用 TableCheck 訂位（2/7 11:00）",
+        "JUKAI 已打電話訂位，套餐提前一天預約（2/7 18:00）",
+        "ひまわり亭已訂（2/6 18:15，建議）",
+        "富久松已訂（2/8 18:30，建議）",
+        "2/7 已打電話確認丸天 2/8 有沒有開",
+        "取車時問 ETC 卡",
+        "還車前加滿油並留收據",
+        "出發前一天查看路況與箱根運行"
+      ];
+      var saved = {};
+      try { saved = JSON.parse(localStorage.getItem(LS) || "{}") || {}; } catch (e) { saved = {}; }
+      var box = document.getElementById("checklist");
+      items.forEach(function (text, i) {
+        var id = "c" + i;
+        var label = document.createElement("label");
+        var input = document.createElement("input");
+        input.type = "checkbox";
+        input.id = id;
+        input.checked = !!saved[id];
+        if (input.checked) label.classList.add("is-done");
+        var span = document.createElement("span");
+        span.textContent = text;
+        input.addEventListener("change", function () {
+          saved[id] = input.checked;
+          label.classList.toggle("is-done", input.checked);
+          try { localStorage.setItem(LS, JSON.stringify(saved)); } catch (err) {}
+        });
+        label.appendChild(input);
+        label.appendChild(span);
+        box.appendChild(label);
+      });
+
+      show(initialTab());
+    })();
+  </script>
+</body>
+</html>
