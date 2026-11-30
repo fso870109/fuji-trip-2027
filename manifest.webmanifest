@@ -1,11 +1,11 @@
 {
-  "name": "富士山自駕 2027",
+  "name": "富士山自駕之旅",
   "short_name": "富士山行程",
   "description": "2027 年 2 月富士山自駕行程，方便手機快速查看。",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#f3efe6",
-  "theme_color": "#1e3a5f",
+  "background_color": "#1677FF",
+  "theme_color": "#1677FF",
   "lang": "zh-Hant",
   "icons": [
     { "src": "icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" },

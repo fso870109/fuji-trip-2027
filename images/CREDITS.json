@@ -1,0 +1,65 @@
+[
+  {
+    "key": "hero",
+    "file": "hero.jpg",
+    "caption": "河口湖望富士山",
+    "artist": "Luke Ma",
+    "license": "CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Lake_Kawaguchi_%26_Mount_Fuji,_Japan_-_Sony_A7R_(11832123266).jpg",
+    "source": "Wikimedia Commons"
+  },
+  {
+    "key": "d1",
+    "file": "d1-kawaguchiko.jpg",
+    "caption": "河口湖",
+    "artist": "Suicasmo",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Mount_Fuji_from_Lake_Kawaguchi_20170206.jpg",
+    "source": "Wikimedia Commons"
+  },
+  {
+    "key": "d2",
+    "file": "d2-chureito.jpg",
+    "caption": "新倉山淺間公園",
+    "artist": "Dang Son",
+    "license": "CC0",
+    "page": "https://commons.wikimedia.org/wiki/File:12-Chureito-pagoda-and-Mount-Fuji-Japan_(29677439878).jpg",
+    "source": "Wikimedia Commons"
+  },
+  {
+    "key": "d3",
+    "file": "d3-oshino.jpg",
+    "caption": "忍野八海",
+    "artist": "lumoplank",
+    "license": "CC0",
+    "page": "https://commons.wikimedia.org/wiki/File:Oshino_Hakkai_-_Oshino6878.jpg",
+    "source": "Wikimedia Commons"
+  },
+  {
+    "key": "d4",
+    "file": "d4-shiraito.jpg",
+    "caption": "白糸の滝",
+    "artist": "Saigen Jiro",
+    "license": "CC0",
+    "page": "https://commons.wikimedia.org/wiki/File:Shiraito_Falls_(Shizuoka),_zenkei-1.jpg",
+    "source": "Wikimedia Commons"
+  },
+  {
+    "key": "d5",
+    "file": "d5-owakudani.jpg",
+    "caption": "大涌谷",
+    "artist": "Joli Rumi",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:A_view_of_Owakudani_-_a_volcanic_valley_with_active_sulphur_vents_in_Hakone,_Japan.jpg",
+    "source": "Wikimedia Commons"
+  },
+  {
+    "key": "d6",
+    "file": "d6-narita.jpg",
+    "caption": "成田機場",
+    "artist": "LMP 2001",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Narita_Airport_Terminal_2_front_2025-05-28.jpg",
+    "source": "Wikimedia Commons"
+  }
+]
