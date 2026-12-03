@@ -880,6 +880,79 @@ a { color: var(--blue); }
   .hero { height: 340px; border-radius: 24px 24px 0 0; overflow: hidden; }
 }
 
+
+.outfit-card { min-width: 0; }
+.outfit-card p { margin: 0; }
+.outfit-shot {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  margin: 10px 0 0;
+  padding: 0;
+  border: 0;
+  background: #F3F3F3;
+  border-radius: 14px;
+  overflow: hidden;
+  cursor: zoom-in;
+  min-width: 0;
+}
+.outfit-shot img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  border-radius: 14px;
+  vertical-align: middle;
+}
+.outfit-cap {
+  margin: 8px 0 0;
+  font-size: var(--fs-sub);
+  color: var(--sub);
+  line-height: 1.45;
+}
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  padding-top: calc(16px + env(safe-area-inset-top));
+  padding-bottom: calc(16px + env(safe-area-inset-bottom));
+  background: rgba(0,0,0,.86);
+  box-sizing: border-box;
+}
+.lightbox.on { display: flex; }
+.lightbox img {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 14px;
+}
+.lightbox-close {
+  position: absolute;
+  top: calc(10px + env(safe-area-inset-top));
+  right: max(10px, env(safe-area-inset-right));
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255,255,255,.2);
+  color: #fff;
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+
 </style>
 </head>
 <body>
@@ -952,6 +1025,10 @@ a { color: var(--blue); }
 
   <div class="toast" id="toast" role="status"></div>
   <div class="overlay" id="overlay"></div>
+  <div class="lightbox" id="outfit-lightbox" role="dialog" aria-modal="true" aria-label="穿搭範例">
+    <button type="button" class="lightbox-close" aria-label="關閉">×</button>
+    <img src="images/outfit.jpg" alt="穿搭範例：一群人在雪景富士山與赤色五重塔前，穿大衣、圍巾與靴子">
+  </div>
 
   <script>
   window.TRIP_DAYS = [
@@ -2458,6 +2535,12 @@ a { color: var(--blue); }
     html += "<h2>冬季開車與備案</h2><div class='info-card'><ul style='margin:0;padding-left:1.2em'><li>富士山被雲遮住時，2/7 與 2/8 可對調；晴天看景，陰天先排室內與咖啡廳。</li><li>雪大或風大時，纜車、繩索纜車與海賊船可能停駛；箱根可改留在御殿場。</li><li>2027/1/12–2/26，桃源台–姥子–大涌谷段改開代行巴士；早雲山–大涌谷仍正常行駛。</li></ul></div>";
     html += '<div class="actions"><a class="link" href="https://www.jartic.or.jp/" target="_blank" rel="noopener">JARTIC 路況</a><a class="link" href="https://www.c-nexco.co.jp/" target="_blank" rel="noopener">NEXCO 中日本</a><a class="link" href="https://www.hakonenavi.jp/hakone-ropeway/" target="_blank" rel="noopener">箱根繩索纜車</a><a class="link" href="https://www.town.hakone.kanagawa.jp/www/contents/1100000001648/index.html" target="_blank" rel="noopener">箱根町交通規制</a></div>';
 
+    html += "<h2>穿衣</h2>";
+    html += '<div class="info-card outfit-card"><p>2 月河口湖與箱根清晨常在冰點附近。建議洋蔥式穿法：發熱衣打底，再加大衣或羽絨、圍巾、手套與防滑靴。</p>' +
+      '<button type="button" class="outfit-shot" data-outfit-zoom aria-label="放大穿搭範例">' +
+      '<img src="images/outfit.jpg" alt="穿搭範例：一群人在雪景富士山與赤色五重塔前，穿大衣、圍巾與靴子" width="900" height="600"></button>' +
+      '<p class="outfit-cap">穿搭範例：大衣、圍巾、防滑靴洋蔥式保暖</p></div>';
+
     html += "<h2>預算</h2>";
     html += kv([
       ["總額", "NT$70,000，不含機票與住宿"],
@@ -2596,6 +2679,33 @@ a { color: var(--blue); }
       prompt("複製這個連結：", data.url);
     }
   }
+
+  function openOutfitLightbox() {
+    var box = document.getElementById("outfit-lightbox");
+    if (!box) return;
+    box.classList.add("on");
+    document.body.style.overflow = "hidden";
+  }
+  function closeOutfitLightbox() {
+    var box = document.getElementById("outfit-lightbox");
+    if (!box) return;
+    box.classList.remove("on");
+    document.body.style.overflow = "";
+  }
+  document.addEventListener("click", function (ev) {
+    if (ev.target.closest("[data-outfit-zoom]")) {
+      ev.preventDefault();
+      openOutfitLightbox();
+      return;
+    }
+    var box = document.getElementById("outfit-lightbox");
+    if (box && box.classList.contains("on") && (ev.target === box || ev.target.closest(".lightbox-close"))) {
+      closeOutfitLightbox();
+    }
+  });
+  document.addEventListener("keydown", function (ev) {
+    if (ev.key === "Escape") closeOutfitLightbox();
+  });
 
   function closeModal() {
     document.getElementById("overlay").classList.remove("on");
