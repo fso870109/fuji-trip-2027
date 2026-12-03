@@ -953,6 +953,89 @@ a { color: var(--blue); }
 }
 
 
+
+.pickup-h {
+  margin: 16px 0 6px;
+  font-size: clamp(16px, 3.2vw + 7px, 18px);
+  font-weight: 800;
+  line-height: 1.35;
+  overflow-wrap: break-word;
+  max-width: 100%;
+  min-width: 0;
+}
+.pickup-card, .phrase-card {
+  min-width: 0;
+  padding: 0;
+  overflow: hidden;
+}
+.pickup-list, .phrase-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-width: 100%;
+}
+.pickup-list li, .phrase-list li {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 12px 14px;
+  border-top: 1px solid var(--line);
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.pickup-list li:first-child, .phrase-list li:first-child { border-top: 0; }
+.pickup-num {
+  flex: 0 0 auto;
+  width: 24px;
+  height: 24px;
+  margin-top: 2px;
+  border-radius: 50%;
+  background: var(--blue-soft);
+  color: var(--blue);
+  font-weight: 800;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.pickup-body {
+  flex: 1;
+  min-width: 0;
+}
+.info-card .pickup-ja, .info-card .phrase-ja {
+  margin: 0;
+  color: var(--ink);
+  font-size: clamp(16px, 2.8vw + 8px, 18px);
+  font-weight: 800;
+  line-height: 1.4;
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+.info-card .phrase-ja {
+  font-size: clamp(15px, 2.6vw + 8px, 17px);
+  font-weight: 700;
+}
+.info-card .pickup-zh, .info-card .phrase-zh {
+  margin: 4px 0 0;
+  font-size: var(--fs-sub);
+  color: var(--sub);
+  line-height: 1.5;
+  font-weight: 500;
+  overflow-wrap: break-word;
+}
+#pickup-docs { min-width: 0; max-width: 100%; }
+.pickup-subh {
+  margin: 14px 0 8px;
+  font-size: clamp(15px, 2.8vw + 7px, 17px);
+  font-weight: 800;
+  line-height: 1.35;
+  overflow-wrap: break-word;
+  max-width: 100%;
+  min-width: 0;
+}
+
+
 </style>
 </head>
 <body>
@@ -1078,7 +1161,7 @@ a { color: var(--blue); }
         "time": "12:00",
         "title": "Orix 取車",
         "sub": "T2 入境大廳→接駁車",
-        "note": "帶護照、台灣駕照、日文譯本和確認信。",
+        "note": "取車要出示護照、台灣駕照原件、日文譯本和確認信（手機截圖或列印）。完整清單與日文說法在「實用資訊」。",
         "icon": "car",
         "flags": [],
         "actions": [
@@ -1086,6 +1169,11 @@ a { color: var(--blue); }
             "cls": "map",
             "href": "https://www.google.com/maps/search/?api=1&query=%E3%82%AA%E3%83%AA%E3%83%83%E3%82%AF%E3%82%B9%E3%83%AC%E3%83%B3%E3%82%BF%E3%82%AB%E3%83%BC+%E6%88%90%E7%94%B0%E5%9B%BD%E9%9A%9B%E7%A9%BA%E6%B8%AF%E5%BA%97+%E5%8D%83%E8%91%89%E7%9C%8C%E6%88%90%E7%94%B0%E5%B8%82%E9%A7%92%E4%BA%95%E9%87%8E1373-7",
             "label": "租車店地圖"
+          },
+          {
+            "cls": "goto",
+            "target": "pickup-docs",
+            "label": "取車要出示的東西"
           }
         ]
       },
@@ -2366,7 +2454,10 @@ a { color: var(--blue); }
       return '<span class="chip ' + flagClass(f) + '">' + esc(f) + "</span>";
     }).join("");
     var acts = (s.actions || []).map(function (a) {
-      return '<a class="' + (a.cls || "map") + '" href="' + esc(a.href) + '"' + (a.href.indexOf("http") === 0 ? ' target="_blank" rel="noopener"' : "") + ">" + esc(a.label) + "</a>";
+      if (a.cls === "goto") {
+        return '<button type="button" class="act act-ghost" data-goto="' + esc(a.target) + '">' + esc(a.label) + "</button>";
+      }
+      return '<a class="' + (a.cls || "map") + '" href="' + esc(a.href || "") + '"' + ((a.href || "").indexOf("http") === 0 ? ' target="_blank" rel="noopener"' : "") + ">" + esc(a.label) + "</a>";
     }).join("");
     var photos = [];
     if (s.photo) photos.push({ src: s.photo, alt: s.title });
@@ -2518,9 +2609,16 @@ a { color: var(--blue); }
       ["還車", "同一家店，預約 2 月 11 日 11:00。建議 10:00–10:30 還到，約 11:30 回到 T2"],
       ["費用", "現場付款 ¥73,850（約 NT$15,400），現金或信用卡"],
       ["取消", "1 月 30 日以前免費；6–3 天前 20%，2–1 天前 30%，當天 50%，上限 ¥13,200"],
-      ["駕駛與證件", "只有一位駕駛。取車帶護照、台灣駕照、日文譯本和確認信"]
+      ["駕駛與證件", "只有一位駕駛。取車要出示的東西與日文說法，見下方清單。"]
     ]);
     html += '<div class="actions"><a class="map" href="https://www.google.com/maps/search/?api=1&query=%E3%82%AA%E3%83%AA%E3%83%83%E3%82%AF%E3%82%B9%E3%83%AC%E3%83%B3%E3%82%BF%E3%82%AB%E3%83%BC+%E6%88%90%E7%94%B0%E5%9B%BD%E9%9A%9B%E7%A9%BA%E6%B8%AF%E5%BA%97+%E5%8D%83%E8%91%89%E7%9C%8C%E6%88%90%E7%94%B0%E5%B8%82%E9%A7%92%E4%BA%95%E9%87%8E1373-7" target="_blank" rel="noopener">成田空港店地圖</a></div>';
+
+    html += '<section id="pickup-docs">';
+    html += "<h2 class='pickup-h'>レンタカー受取時に提示するもの</h2>";
+    html += '<p class="lede">租車取車要出示的東西。Orix 成田空港店，2 月 6 日 12:00 取車、2 月 11 日 11:00 還車。在 T2 一樓入境大廳 Orix 櫃檯報到，再搭接駁車。證件只需駕駛本人出示。</p>';
+    html += '<div class="info-card pickup-card"><ol class="pickup-list"><li><span class="pickup-num">1</span><div class="pickup-body"><p class="pickup-ja">パスポート</p><p class="pickup-zh">護照</p></div></li><li><span class="pickup-num">2</span><div class="pickup-body"><p class="pickup-ja">日本語翻訳文付きの台湾運転免許証</p><p class="pickup-zh">台灣駕照＋日文譯本。駕照原件和譯本都要帶；譯本須為 JAF 或台灣主管機關核發、在日本實際有效的版本。只要駕駛本人出示即可。</p></div></li><li><span class="pickup-num">3</span><div class="pickup-body"><p class="pickup-ja">予約確認書（予約番号がわかるもの）</p><p class="pickup-zh">訂位確認信或截圖，用手機截圖或列印即可。</p></div></li><li><span class="pickup-num">4</span><div class="pickup-body"><p class="pickup-ja">クレジットカード（運転者名義が望ましい）</p><p class="pickup-zh">信用卡（最好是駕駛本人名義）。這筆是現場付款，現金或刷卡都可以。櫃檯可能會核對證件，並做信用卡預授權（保證金）。</p></div></li><li><span class="pickup-num">5</span><div class="pickup-body"><p class="pickup-ja">スマートフォン（車両予約メールを表示できる状態）</p><p class="pickup-zh">手機把確認信開好，最好離線也能看。</p></div></li><li><span class="pickup-num">6</span><div class="pickup-body"><p class="pickup-ja">ETCカードは自分で用意（本予約はETCカードなし）</p><p class="pickup-zh">這筆訂單有 ETC 車載機，但不含 ETC 卡。可在現場詢問是否能租卡，或改走一般車道付現金過路費。建議取車時詢問。</p></div></li></ol></div>';
+    html += "<h3 class='pickup-subh'>窓口で使う言葉（櫃檯可以用的句子）</h3>";
+    html += '<div class="info-card phrase-card"><ul class="phrase-list"><li><div class="pickup-body"><p class="phrase-ja">予約している。</p><p class="phrase-zh">我有訂車。</p></div></li><li><div class="pickup-body"><p class="phrase-ja">これが予約の確認メールです。</p><p class="phrase-zh">這是訂位確認信。</p></div></li><li><div class="pickup-body"><p class="phrase-ja">パスポートと運転免許証と翻訳文です。</p><p class="phrase-zh">這是護照、駕照和譯本。</p></div></li><li><div class="pickup-body"><p class="phrase-ja">スタッドレスタイヤ（冬用タイヤ）ですね。</p><p class="phrase-zh">確認是冬季輪胎。</p></div></li><li><div class="pickup-body"><p class="phrase-ja">フルカバーの保険（安心パック）に入っていますか？</p><p class="phrase-zh">有包含全保（安心套餐）嗎？</p></div></li><li><div class="pickup-body"><p class="phrase-ja">ETCカードを借りたいです。</p><p class="phrase-zh">我想租 ETC 卡。</p></div></li><li><div class="pickup-body"><p class="phrase-ja">返却は2月11日11時です。</p><p class="phrase-zh">還車是 2/11 11:00。</p></div></li><li><div class="pickup-body"><p class="phrase-ja">ガソリンは満タン返しですか？</p><p class="phrase-zh">油要加滿再還嗎？</p></div></li></ul></div></section>';
 
     html += "<h2>還要訂的位子</h2>";
     html += infoCard("鰻世櫻 · 2/7 11:00", "8 席，一定要先用 TableCheck 訂。", ["一定要訂"], [['link','https://www.tablecheck.com/ja/shops/unagi-yosakura/reserve','TableCheck 訂位']]);
@@ -2800,6 +2898,19 @@ a { color: var(--blue); }
       document.getElementById("m-ok").onclick = closeModal;
     };
   }
+
+  document.addEventListener("click", function (ev) {
+    var go = ev.target.closest("[data-goto]");
+    if (!go) return;
+    ev.preventDefault();
+    ev.stopPropagation();
+    var id = go.getAttribute("data-goto");
+    showTab("info");
+    setTimeout(function () {
+      var el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 60);
+  }, true);
 
   function onClick(e) {
     var t = e.target.closest("[data-toggle], [data-fav], [data-edit-custom], [data-del-custom], .seg button, .dock-item, .share-cta, #btn-back, #btn-share, #btn-more, #btn-done-edit, .summary");
